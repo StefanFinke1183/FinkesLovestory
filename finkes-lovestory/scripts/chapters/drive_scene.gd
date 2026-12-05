@@ -169,7 +169,7 @@ func intro() -> void:
 	_started = true
 	director.cue("side", 2.0)
 	await Story.run_dialogue("drive_intro")
-	director.cue("chase", 2.0)
+	director.release(2.0)
 	SaveManager.autosave()
 
 
@@ -184,7 +184,7 @@ func look_inside() -> void:
 
 
 func back_outside() -> void:
-	director.cue("chase", 1.6)
+	director.release(1.6)
 
 
 func drive_finish() -> void:

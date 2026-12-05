@@ -25,6 +25,10 @@ var user_enabled := true
 ## Optionale Begrenzung (Innenräume), damit die Kamera nicht hinter Wände dreht
 var bounds: Variant = null
 var _dragging := false
+## Sicherheitsnetz: Kamera-Cues werden automatisch freigegeben, sobald keine Story-Sequenz mehr läuft.
+## So ist die freie Kamera in jeder Szene einheitlich bedienbar, auch wenn ein Skript release() vergisst.
+const AUTO_RELEASE_DELAY := 0.6
+var _idle_t := 0.0
 
 
 func add_shot(n: String, pos: Vector3, look: Vector3, fov: float = 50.0, zone: Variant = null, track: float = 0.25) -> void:
@@ -128,6 +132,7 @@ func _process(delta: float) -> void:
 		if best != _current:
 			_begin_blend(1.6)
 			_current = best
+	_auto_release(delta)
 	if _user_input_allowed():
 		var ky := Input.get_axis("cam_left", "cam_right")
 		var kp := Input.get_axis("cam_down", "cam_up")
@@ -177,6 +182,19 @@ func _apply_user_orbit(st: Dictionary) -> Dictionary:
 	var new_look := pivot + (look - pivot).rotated(Vector3.UP, user_yaw)
 	new_look = new_look.lerp(pivot, clampf(absf(user_yaw) * 0.5 + absf(user_pitch), 0.0, 0.6))
 	return {"pos": new_pos, "look": new_look, "fov": st["fov"]}
+
+
+func _auto_release(delta: float) -> void:
+	if _cue == "" or player == null:
+		_idle_t = 0.0
+		return
+	if Story.is_busy() or UI.is_modal_open() or get_tree().paused:
+		_idle_t = 0.0
+		return
+	_idle_t += delta
+	if _idle_t >= AUTO_RELEASE_DELAY:
+		_idle_t = 0.0
+		release(1.2)
 
 
 func reset_user_view() -> void:

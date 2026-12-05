@@ -70,7 +70,11 @@ func _ready() -> void:
 		await on_restored()
 		UI.fade_in(0.8)
 	else:
+		# Intro gilt als Story-Sequenz (auch in Pausen zwischen Dialogen), damit die Kamera
+		# ihre Einstellungen behält und erst danach frei wird
+		Story.push_busy()
 		await intro()
+		Story.pop_busy()
 	ready_for_play = true
 
 
