@@ -125,6 +125,8 @@ func move_to(target: Vector3, run: bool = false) -> bool:
 		_moving = false
 		return true
 	await _wait_move_end()
+	if not is_instance_valid(self) or not is_inside_tree():
+		return false
 	return my_id == _move_id and global_position.distance_to(snapped) < 0.6
 
 
@@ -133,8 +135,12 @@ func _wait_move_end() -> void:
 	var on_done := func(): done[0] = true
 	arrived.connect(on_done, CONNECT_ONE_SHOT)
 	move_interrupted.connect(on_done, CONNECT_ONE_SHOT)
+	# Szenenwechsel während des Laufens: Figur verlässt den Baum -> Warten abbrechen statt abzustürzen
+	var tree := get_tree()
 	while not done[0]:
-		await get_tree().process_frame
+		if tree == null or not is_instance_valid(self) or not is_inside_tree():
+			return
+		await tree.process_frame
 	if arrived.is_connected(on_done):
 		arrived.disconnect(on_done)
 	if move_interrupted.is_connected(on_done):

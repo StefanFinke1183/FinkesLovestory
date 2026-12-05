@@ -494,7 +494,7 @@ func bird_flyby() -> void:
 	Audio.play_sfx("bird_flutter", -8.0)
 	var dur := 6.5
 	var tt := 0.0
-	while tt < dur and is_instance_valid(b):
+	while tt < dur and is_instance_valid(b) and is_inside_tree():
 		var dt := get_process_delta_time()
 		tt += dt
 		var k := tt / dur
