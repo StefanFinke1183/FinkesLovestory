@@ -109,7 +109,7 @@
       "effects": []
     },
     {
-      "id": "note_2015_07_03_dog_rock",
+      "id": "note_2015_07_03_dog_rocky",
       "kind": "note",
       "chapter": "ch01",
       "timestamp": "2015-07-03",
@@ -117,10 +117,10 @@
       "date_label": "3. Juli 2015",
       "time": "",
       "speaker": "System",
-      "text": "Denise schreibt, dass sie zum ersten Treffen Rock mitbringt, den Hund ihrer Eltern. Racker wirst du erst in der Woche danach kennenlernen.",
+      "text": "Denise schreibt, dass sie zum ersten Treffen Rocky mitbringt, den Hund ihrer Eltern. Racker wirst du erst in der Woche danach kennenlernen.",
       "is_historical_quote": false,
       "source_date": "",
-      "conditions": ["dog:Rock"],
+      "conditions": ["dog:Rocky"],
       "effects": []
     },
     {
@@ -132,7 +132,7 @@
       "date_label": "3. Juli 2015",
       "time": "",
       "speaker": "System",
-      "text": "Bewusste Dramatisierung (Einstellung „Racker“): Im Spiel kommt Racker schon zum ersten Treffen mit. Laut Chat war es eigentlich Rock, der Hund von Denises Eltern.",
+      "text": "Bewusste Dramatisierung (Einstellung „Racker“): Im Spiel kommt Racker schon zum ersten Treffen mit. Laut Chat war es eigentlich Rocky, der Hund von Denises Eltern.",
       "is_historical_quote": false,
       "source_date": "",
       "conditions": ["dog:Racker"],

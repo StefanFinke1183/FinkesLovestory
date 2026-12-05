@@ -86,12 +86,12 @@ func rebuild() -> void:
 	_check("Untertitel automatisch weiterschalten", Settings.get_value("auto_advance"), func(v): Settings.set_value("auto_advance", v))
 	_check("Quellen kennzeichnen (Original / Fiktion)", Settings.get_value("show_source_badges"), func(v): Settings.set_value("show_source_badges", v))
 	var dog := OptionButton.new()
-	dog.add_item("Rock (laut Chat historisch)")
+	dog.add_item("Rocky (laut Chat historisch)")
 	dog.add_item("Racker (filmische Dramatisierung)")
-	dog.selected = 0 if Settings.get_value("first_meeting_dog") == "Rock" else 1
+	dog.selected = 0 if Settings.get_value("first_meeting_dog") == "Rocky" else 1
 	dog.item_selected.connect(func(i):
 		if _building: return
-		Settings.set_value("first_meeting_dog", "Rock" if i == 0 else "Racker"))
+		Settings.set_value("first_meeting_dog", "Rocky" if i == 0 else "Racker"))
 	_row("Hund beim ersten Treffen (ab Szenenwechsel)", dog)
 	_building = false
 

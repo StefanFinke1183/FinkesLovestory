@@ -130,7 +130,7 @@ func log_line(speaker: String, text: String, historical: bool) -> void:
 
 
 # ---------- Bedingungen ----------
-## Grammatik: "flag", "!flag", "has:item", "!has:item", "dog:Rock", "scene:id", "count:name>=n"
+## Grammatik: "flag", "!flag", "has:item", "!has:item", "dog:Rocky", "scene:id", "count:name>=n"
 
 func check(conds: Variant) -> bool:
 	if conds == null:

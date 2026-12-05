@@ -31,7 +31,7 @@ const DEFAULTS := {
 	"auto_advance": false,
 	"ui_scale": 1.0,
 	"show_source_badges": true,
-	"first_meeting_dog": "Rock",
+	"first_meeting_dog": "Rocky",
 	"max_fps": 0,
 }
 
@@ -42,8 +42,8 @@ var overrides: Dictionary = {}   # Grafik-Einzelschalter, die vom Profil abweich
 func _ready() -> void:
 	values = DEFAULTS.duplicate()
 	# Hundezuordnung aus data/config.json als Vorgabe übernehmen
-	var cfg_dog: String = str(Data.config.get("first_meeting_dog", "Rock"))
-	if cfg_dog in ["Rock", "Racker"]:
+	var cfg_dog: String = str(Data.config.get("first_meeting_dog", "Rocky"))
+	if cfg_dog in ["Rocky", "Racker"]:
 		values["first_meeting_dog"] = cfg_dog
 	load_settings()
 	_setup_input()
@@ -97,6 +97,8 @@ func load_settings() -> void:
 			overrides[k] = cf.get_value("gfx_overrides", k)
 	if values["profile"] not in PROFILES:
 		values["profile"] = "high"
+	if values["first_meeting_dog"] not in ["Rocky", "Racker"]:
+		values["first_meeting_dog"] = "Rocky"  # alte Speicherstände mit "Rock"
 
 
 func save_settings() -> void:

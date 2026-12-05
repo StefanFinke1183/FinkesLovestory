@@ -1,6 +1,6 @@
 class_name DogRig
 extends Node3D
-## Stilisierter Hund (Smoky / Racker / Rock): Trab-Gangart, Schwanzwedeln, Hecheln, Sitzen,
+## Stilisierter Hund (Smoky / Racker / Rocky): Trab-Gangart, Schwanzwedeln, Hecheln, Sitzen,
 ## Schnüffeln, Kopfneigung, Blickziel. Vorne = +Z.
 
 var cfg: Dictionary = {}
@@ -26,11 +26,28 @@ var _bark_t := 0.0
 var _tilt_t := 0.0
 var _blend := {}
 
+# Modellmodus (Labrador-GLB aus tools/blender/make_dog.py)
+var model_mode := false
+var _skel: Skeleton3D
+var _model: Node3D
+var _bi := {}          # Schlüssel -> Bone-Index
+var _grest := {}       # Bone-Index -> globale Ruhe-Basis (Skelettraum)
+var _tail_bones: Array = []
+var _ear_bones: Array = []
+var _jaw_shape := []   # [MeshInstance3D, Blend-Shape-Index] falls vorhanden
+const MODEL_TOP := 0.72   # Kopfoberkante in Metern bei size = 1
+const FOOT_DROP := 0.715  # Pfote unterhalb des Unterschenkel-Endes (Modelleinheiten)
+const LOWER_LEN := 0.36   # Länge Unterschenkel vorn (Modelleinheiten)
+
 
 func setup(config: Dictionary) -> void:
 	cfg = config
 	scale = Vector3.ONE * float(cfg.get("size", 1.0))
-	_build()
+	var mp: String = str(cfg.get("model", ""))
+	if mp != "" and ResourceLoader.exists(mp):
+		_build_model(mp)
+	else:
+		_build()
 
 
 func _build() -> void:
@@ -146,7 +163,7 @@ func head_tilt() -> void:
 
 
 func _process(delta: float) -> void:
-	if body == null:
+	if body == null and not model_mode:
 		return
 	t += delta
 	var amt := clampf(speed / 1.6, 0.0, 1.8)
@@ -207,6 +224,9 @@ func _process(delta: float) -> void:
 	if _tilt_t > 0.0:
 		_tilt_t -= delta
 		r["head"] += Vector3(0, 0, sin(clampf(_tilt_t / 1.4, 0.0, 1.0) * PI) * 0.4)
+	if model_mode:
+		_apply_model(r, body_y, amt, delta)
+		return
 	# Bellen / Hecheln
 	var jaw_open := 0.0
 	if _bark_t > 0.0:
@@ -245,3 +265,167 @@ func _rot(n: Node3D, key: String, v: Vector3, k: float) -> void:
 	cur = cur.lerp(v, k)
 	_blend[key] = cur
 	n.rotation = cur
+
+
+# --- Modellmodus -------------------------------------------------------------
+# Die Posen oben (r[...]) sind Euler-Winkel im Skelettraum des Hundes (vorne = +Z, seitlich = X).
+# Sie werden je Knochen in dessen lokales System umgerechnet und auf die Ruhepose aufgesetzt.
+
+const BONES := {"body": "Back", "torso": "Torso2", "neck": "Neck1", "neck2": "Neck2", "head": "Neck3", "jaw": "Neck3.001",
+	"fl": "FrontUpperLeg.L", "fr": "FrontUpperLeg.R", "fl_lo": "FrontLowerLeg.L", "fr_lo": "FrontLowerLeg.R",
+	"bl": "BackLeg.L", "br": "BackLeg.R", "bl_lo": "BackUpperLeg.L", "br_lo": "BackUpperLeg.R",
+	"bl_ft": "BackLowerLeg.L", "br_ft": "BackLowerLeg.R"}
+
+
+func _find_bone(prefix: String) -> int:
+	for i in _skel.get_bone_count():
+		var n := _skel.get_bone_name(i)
+		if n == prefix or (n.begins_with(prefix + "_") and n.substr(prefix.length() + 1).is_valid_int()):
+			return i
+	return -1
+
+
+func _build_model(path: String) -> void:
+	model_mode = true
+	_model = (load(path) as PackedScene).instantiate()
+	_model.name = "Model"
+	add_child(_model)
+	_skel = _model.find_children("*", "Skeleton3D", true, false)[0]
+	var top := 2.76
+	for mi in _model.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		if m.mesh and m.get_blend_shape_count() > 0 and str(m.name) == "mesh_0":
+			top = m.get_aabb().end.y
+	_model.scale = Vector3.ONE * (MODEL_TOP / top)
+	for k in BONES:
+		var i := _find_bone(BONES[k])
+		if i >= 0:
+			_bi[k] = i
+			_grest[i] = _skel.get_bone_global_rest(i).basis.orthonormalized()
+	for n in 6:
+		var i := _find_bone("Tail%d" % (n + 1))
+		if i >= 0:
+			_tail_bones.append(i)
+			_grest[i] = _skel.get_bone_global_rest(i).basis.orthonormalized()
+	for side in ["L", "R"]:
+		var i := _find_bone("Ear1." + side)
+		if i >= 0:
+			_ear_bones.append([i, 1 if side == "L" else -1])
+			_grest[i] = _skel.get_bone_global_rest(i).basis.orthonormalized()
+	# Blickanker am Kopf, ausgerichtet wie der Hund
+	var ba := BoneAttachment3D.new()
+	ba.bone_name = _skel.get_bone_name(_bi.get("head", 0))
+	_skel.add_child(ba)
+	head = Node3D.new()
+	head.name = "head_anchor"
+	ba.add_child(head)
+	head.basis = _skel.get_bone_global_rest(_bi.get("head", 0)).basis.orthonormalized().inverse()
+
+
+func _pose_bone(key_or_idx: Variant, euler: Vector3) -> void:
+	var i: int = _bi.get(key_or_idx, -1) if key_or_idx is String else int(key_or_idx)
+	if i < 0:
+		return
+	var g: Basis = _grest[i]
+	var d := Basis.from_euler(euler)
+	var local := g.inverse() * d * g
+	_skel.set_bone_pose_rotation(i, (_skel.get_bone_rest(i).basis.orthonormalized() * local).get_rotation_quaternion())
+
+
+func _apply_model(r: Dictionary, body_y: float, amt: float, delta: float) -> void:
+	var k := clampf(delta * 9.0, 0.0, 1.0)
+	r["bl_ft"] = -r["bl_lo"] * 0.35
+	r["br_ft"] = -r["br_lo"] * 0.35
+	# Sitzen/Liegen: Beinknochen auf feste Richtungen in der Seitenansicht stellen
+	# (Winkel in Grad, 0 = nach vorn, -90 = senkrecht nach unten), unabhängig von der Ruhepose des Modells
+	var legs_target := {}
+	match pose:
+		"sit":
+			r["body"] = Vector3(-0.85, 0, 0)
+			legs_target = {"f": [-94.0, -86.0], "b": [-10.0, -165.0, -3.0]}
+		"lie":
+			legs_target = {"f": [-4.0, -2.0], "b": [-28.0, -172.0, -4.0]}
+	if not legs_target.is_empty():
+		var tilt_t: float = r["body"].x
+		for sx in ["l", "r"]:
+			var acc := tilt_t
+			var spread := 0.0 if pose == "sit" else (0.2 if sx == "l" else -0.2)
+			var keys := ["f" + sx, "f" + sx + "_lo"]
+			for i in keys.size():
+				var th := _rest_angle(keys[i]) - deg_to_rad(legs_target["f"][i]) - acc
+				acc += th
+				r[keys[i]] = Vector3(th + (tilt_t if i == 0 else 0.0), 0, 0)
+			acc = tilt_t
+			keys = ["b" + sx, "b" + sx + "_lo", "b" + sx + "_ft"]
+			for i in keys.size():
+				var th := _rest_angle(keys[i]) - deg_to_rad(legs_target["b"][i]) - acc
+				acc += th
+				r[keys[i]] = Vector3(th + (tilt_t if i == 0 else 0.0), 0, spread if i == 0 else 0.0)
+	var e := {}
+	for key in r:
+		var cur: Vector3 = _blend.get("m_" + key, r[key])
+		cur = cur.lerp(r[key], k)
+		_blend["m_" + key] = cur
+		e[key] = cur
+	# Rumpf: Neigung um die Hüfte; Beine gleichen die Neigung aus, damit sie senkrecht bleiben
+	var tilt: Vector3 = e["body"]
+	_pose_bone("body", tilt)
+	var front_comp := Vector3(-tilt.x, 0, 0)
+	_pose_bone("fl", e["fl"] + front_comp)
+	_pose_bone("fr", e["fr"] + front_comp)
+	_pose_bone("fl_lo", e["fl_lo"])
+	_pose_bone("fr_lo", e["fr_lo"])
+	_pose_bone("bl", e["bl"] + front_comp)
+	_pose_bone("br", e["br"] + front_comp)
+	_pose_bone("bl_lo", e["bl_lo"] * (1.0 if pose in ["sit", "lie"] else 0.8))
+	_pose_bone("br_lo", e["br_lo"] * (1.0 if pose in ["sit", "lie"] else 0.8))
+	_pose_bone("bl_ft", e["bl_ft"])
+	_pose_bone("br_ft", e["br_ft"])
+	_pose_bone("neck", e["neck"] * 0.5)
+	_pose_bone("neck2", e["neck"] * 0.5)
+	_pose_bone("head", e["head"])
+	# Bellen / Hecheln (Unterkiefer)
+	var jaw_open := 0.0
+	if _bark_t > 0.0:
+		_bark_t -= delta
+		jaw_open = 0.35
+	elif panting:
+		jaw_open = 0.08 + absf(sin(t * 9.0)) * 0.06
+	var jc: float = lerpf(float(_blend.get("m_jawopen", 0.0)), jaw_open, k)
+	_blend["m_jawopen"] = jc
+	_pose_bone("jaw", Vector3(jc, 0, 0))
+	# Schwanz
+	var wag_speed := 6.0 + excitement * 12.0
+	var wag_amp := 0.1 + excitement * 0.35
+	for n in _tail_bones.size():
+		var up := 0.25 if n == 0 else 0.04
+		if pose == "lie":
+			up = -0.35 if n == 0 else 0.0
+		elif pose == "sit":
+			up = -0.5 if n == 0 else 0.05
+		_pose_bone(_tail_bones[n], Vector3(up, sin(t * wag_speed - n * 0.6) * wag_amp * (0.4 + n * 0.15), 0))
+	for eb in _ear_bones:
+		_pose_bone(eb[0], Vector3(sin(t * 7.0 + eb[1]) * 0.05 * (1.0 + amt), 0, 0))
+	# Höhe: Vorderpfoten bleiben am Boden (Sitzen/Liegen senkt die Hüfte automatisch ab)
+	var drop := 0.0
+	if _bi.has("fl_lo") and pose != "lie":
+		var lo := INF
+		for key in ["fl_lo", "fr_lo"]:
+			var gp := _skel.get_bone_global_pose(_bi[key])
+			lo = minf(lo, (gp.origin + gp.basis.y.normalized() * LOWER_LEN).y - FOOT_DROP)
+		drop = -lo
+	elif pose == "lie":
+		drop = -1.05
+	var bob := (body_y - 0.46) if pose == "stand" else 0.0
+	var sk_y: float = drop + bob / maxf(_model.scale.y, 0.001)
+	_skel.position.y = lerpf(_skel.position.y, sk_y, clampf(delta * 10.0, 0.0, 1.0))
+
+
+## Ruhewinkel eines Knochens in der Seitenansicht (Grad-Konvention wie oben, in Radiant)
+func _rest_angle(key: String) -> float:
+	var i: int = _bi.get(key, -1)
+	if i < 0:
+		return 0.0
+	var d: Vector3 = _skel.get_bone_global_rest(i).basis.y
+	return atan2(d.y, d.z)

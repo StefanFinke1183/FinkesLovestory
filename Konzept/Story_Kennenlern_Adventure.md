@@ -17,7 +17,7 @@ Der Spieler übernimmt zunächst Stefan und erlebt, wie aus einer scheinbar gew�
 - **Denise (2015):** blondes Haar, schwarze rechteckige Brille; beim ersten Treffen neutrales, einfarbiges T-Shirt, Jeans und bequeme Schuhe. Bei Renovierungsarbeiten ein graues T-Shirt und Jeans; Wechsel der Kleidung nur bei nachvollziehbarem Szenen-/Tageswechsel. Ihr Auto: **roter Citroën C1**.
 - **Smoky:** brauner Hund, gehört zu Stefan.
 - **Racker:** schwarz-weißer Hund, gehört zu Denise. Optionaler Begleiter im späteren Spielabschnitt.
-- **Wichtige Quellenabweichung:** Im WhatsApp-Chat vom 3. Juli erwähnt Denise für das erste Treffen ausdrücklich einen anderen Hund („Rock“ bzw. „den Hund meiner Eltern“) und schreibt, Racker werde Stefan erst in der folgenden Woche vorgestellt. Die bisherige Filmkonzeption zeigte Racker bereits beim ersten Treffen. **Für die historisch genauere Spielfassung ist am 3. Juli Rock statt Racker vorgesehen.** Falls das ausdrücklich gewünschte filmische Bild mit Racker übernommen werden soll, im Spiel als **bewusste Dramatisierung** markieren und durch einen einfachen Konfigurationsschalter `first_meeting_dog = "Rock" | "Racker"` austauschbar halten.
+- **Wichtige Quellenabweichung:** Im WhatsApp-Chat vom 3. Juli erwähnt Denise für das erste Treffen ausdrücklich einen anderen Hund („Rocky“ bzw. „den Hund meiner Eltern“) und schreibt, Racker werde Stefan erst in der folgenden Woche vorgestellt. Die bisherige Filmkonzeption zeigte Racker bereits beim ersten Treffen. **Für die historisch genauere Spielfassung ist am 3. Juli Rocky statt Racker vorgesehen.** Falls das ausdrücklich gewünschte filmische Bild mit Racker übernommen werden soll, im Spiel als **bewusste Dramatisierung** markieren und durch einen einfachen Konfigurationsschalter `first_meeting_dog = "Rocky" | "Racker"` austauschbar halten.
 - **Verbindlich:** Gesichter, Frisuren, Körperproportionen, Brille und Hundedesigns über alle Szenen konsistent halten. Das vom Auftraggeber separat gelieferte Character Sheet ist die maßgebliche visuelle Quelle; die textlichen Angaben sind nur Ergänzungen.
 
 ## 3. Gameplay und Steuerung
@@ -73,7 +73,7 @@ Der Spieler übernimmt zunächst Stefan und erlebt, wie aus einer scheinbar gew�
 
 **Szene:** Waldparkplatz mit Stefans altem grünen Opel Corsa und Denises rotem Citroën C1. Abendlicht, Sommerzirpen, Waldgeräusche. Stefan steigt aus und nimmt die Sonnenbrille ab. Denise wartet. Die Begrüßung ist freundlich und vorsichtig; **eine kurze Begrüßungsumarmung ist als spielerische Inszenierung möglich, aber nicht aus dem Chat belegt**.
 
-**Rätsel II.1 – Hunde beruhigt begrüßen:** Der Spieler wählt zwischen *erst Abstand halten*, *ruhig miteinander sprechen*, *Hunde direkt aufeinander zulaufen lassen*. Die Spielwelt lenkt zur respektvollen Variante: Abstand, lockere Leinen, gemeinsames Losgehen. Keine Bestrafung, keine Negativdarstellung der Hunde. **Historische Quelle beachten:** Bei der ersten Verabredung war nach Chatangabe Rock mit dabei, nicht zwingend Racker.
+**Rätsel II.1 – Hunde beruhigt begrüßen:** Der Spieler wählt zwischen *erst Abstand halten*, *ruhig miteinander sprechen*, *Hunde direkt aufeinander zulaufen lassen*. Die Spielwelt lenkt zur respektvollen Variante: Abstand, lockere Leinen, gemeinsames Losgehen. Keine Bestrafung, keine Negativdarstellung der Hunde. **Historische Quelle beachten:** Bei der ersten Verabredung war nach Chatangabe Rocky mit dabei, nicht zwingend Racker.
 
 **Dialogbeispiel [FIKTION]:**
 - Denise: „Da bist du ja. Ich hatte schon Sorge, wir meinen zwei verschiedene rote Häuser.“
@@ -198,7 +198,7 @@ Instrumentales, lizenzrechtlich unbedenkliches Leitmotiv (Piano, sanfte Streiche
 
 **Qualitätscheck:** (1) Alle Kernereignisse durchspielbar; (2) keine Sackgassen; (3) Gesichter/Kleidung/Hunde konsistent; (4) Nachrichtentext und Zeitstempel im UI korrekt; (5) Spiel läuft mit Forward+ und Qualitätsprofilen; (6) alle benutzten Assets lizenzrechtlich nachvollziehbar; (7) Reload eines Spielstands funktioniert; (8) Musik/Sounds lassen sich separat regeln; (9) Figur läuft nicht durch Hindernisse; (10) alle Kapitel haben Beginn und Abschluss.
 
-**Offene künstlerische Entscheidung für den Auftraggeber:** Soll beim ersten Treffen der im Chat erwähnte Hund **Rock** oder der im bisherigen Filmstoryboard gezeigte **Racker** vorkommen? Für den ersten Build `Rock` als historisch wahrscheinliche Standardeinstellung nutzen, aber einfach umstellbar halten.
+**Offene künstlerische Entscheidung für den Auftraggeber:** Soll beim ersten Treffen der im Chat erwähnte Hund **Rocky** oder der im bisherigen Filmstoryboard gezeigte **Racker** vorkommen? Für den ersten Build `Rocky` als historisch wahrscheinliche Standardeinstellung nutzen, aber einfach umstellbar halten.
 
 ## 11. Historische Grundlage
 

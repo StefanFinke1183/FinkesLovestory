@@ -80,7 +80,7 @@ func _lineup() -> void:
 	var cam := Camera3D.new()
 	root.add_child(cam)
 	cam.current = true
-	var ids := [["Stefan", "meeting", -0.6], ["Denise", "meeting", 0.6], ["Smoky", "", -1.9], ["Racker", "", 1.9], ["Rock", "", 3.0]]
+	var ids := [["Stefan", "meeting", -0.6], ["Denise", "meeting", 0.6], ["Smoky", "", -1.9], ["Racker", "", 1.9], ["Rocky", "", 3.4]]
 	var acts := {}
 	for e in ids:
 		var a := Actor.create(e[0], e[1])
@@ -107,10 +107,27 @@ func _lineup() -> void:
 	cam.look_at_from_position(Vector3(-1.9, 0.9, 2.4), Vector3(-1.9, 0.35, 0), Vector3.UP)
 	await _save("dog_Smoky")
 	cam.look_at_from_position(Vector3(2.4, 0.9, 2.4), Vector3(2.4, 0.35, 0), Vector3.UP)
-	await _save("dog_Racker_Rock")
+	await _save("dog_Racker_Rocky")
 	(acts["Stefan"] as Actor).rig.set("speed", 1.4)
 	(acts["Denise"] as Actor).rig.set("speed", 1.4)
-	await _wait(0.45)
+	# Hundeposen: Smoky sitzt, Racker liegt, Rocky trabt
+	(acts["Smoky"] as Actor).rig.set("pose", "sit")
+	(acts["Racker"] as Actor).rig.set("pose", "lie")
+	(acts["Rocky"] as Actor).rig.set("speed", 1.6)
+	for n in ["Smoky", "Racker", "Rocky"]:
+		(acts[n] as Actor).rotation.y = PI / 2
+	await _wait(0.6)
+	for n in ["Stefan", "Denise"]:
+		(acts[n] as Actor).visible = false
+	cam.look_at_from_position(Vector3(0.6, 1.2, 5.2), Vector3(0.6, 0.3, 0), Vector3.UP)
+	await _save("dog_poses")
+	for n in ["Smoky", "Racker", "Rocky"]:
+		var dp: Vector3 = (acts[n] as Actor).global_position
+		cam.look_at_from_position(dp + Vector3(0.0, 0.45, 2.1), dp + Vector3(0, 0.3, 0), Vector3.UP)
+		await _wait(0.1)
+		await _save("dog_pose_" + n)
+	for n in ["Stefan", "Denise"]:
+		(acts[n] as Actor).visible = true
 	cam.look_at_from_position(Vector3(2.5, 1.2, 2.5), Vector3(-0.6, 0.9, 1.5), Vector3.UP)
 	await _save("walk_Stefan")
 	root.queue_free()

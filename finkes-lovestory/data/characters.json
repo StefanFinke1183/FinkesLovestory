@@ -27,17 +27,17 @@
       }
     },
     "Smoky": {
-      "kind": "dog", "display_name": "Smoky", "ui_color": "#e0b070", "owner": "Stefan",
+      "kind": "dog", "display_name": "Smoky", "model": "res://assets/dogs/Smoky.glb", "ui_color": "#e0b070", "owner": "Stefan",
       "coat": "#b4793a", "secondary": "#dcab6c", "ear": "#8f5a2a", "paws": "#c48a4a", "pattern": "solid",
       "light_muzzle": true, "ears": "floppy", "collar": "#2e241c", "eye": "#3a2416", "size": 1.0, "bark_pitch": 0.95
     },
     "Racker": {
-      "kind": "dog", "display_name": "Racker", "ui_color": "#cfd6e0", "owner": "Denise",
+      "kind": "dog", "display_name": "Racker", "model": "res://assets/dogs/Racker.glb", "ui_color": "#cfd6e0", "owner": "Denise",
       "coat": "#18181b", "secondary": "#f2efe8", "ear": "#18181b", "paws": "#f2efe8", "pattern": "black_white",
       "ears": "semi", "collar": "#a83232", "eye": "#2a1a10", "size": 0.9, "bark_pitch": 1.15
     },
-    "Rock": {
-      "kind": "dog", "display_name": "Rock", "ui_color": "#c9c4bc", "owner": "Denises Eltern",
+    "Rocky": {
+      "kind": "dog", "display_name": "Rocky", "model": "res://assets/dogs/Rocky.glb", "ui_color": "#c9c4bc", "owner": "Denises Eltern",
       "_doc": "Laut Auftraggeber schwarz-weiß wie Racker und ihm ähnlich; zur Unterscheidung etwas größer, Schlappohren, blaues Halsband.",
       "coat": "#1c1c1f", "secondary": "#f0ede6", "ear": "#1c1c1f", "paws": "#f0ede6", "pattern": "black_white",
       "ears": "floppy", "collar": "#2f5f9a", "eye": "#2e2014", "size": 1.06, "bark_pitch": 0.85

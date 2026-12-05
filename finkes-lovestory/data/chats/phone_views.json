@@ -27,7 +27,7 @@
         {"line": {"speaker": "Stefan", "text": "Sie fragt zurück. Das ist kein Nein. Das ist ein Gegen-Ja!", "emotion": "laugh", "thought": true}},
         {"msg": "chat_2015_07_03_1056_denise", "typing": 1.6, "delay": 0.6},
         {"msg": "note_2015_07_03_plan", "delay": 0.6},
-        {"msg": "note_2015_07_03_dog_rock", "delay": 0.3, "if": ["dog:Rock"]},
+        {"msg": "note_2015_07_03_dog_rocky", "delay": 0.3, "if": ["dog:Rocky"]},
         {"msg": "note_2015_07_03_dog_racker", "delay": 0.3, "if": ["dog:Racker"]},
         {"line": {"speaker": "Stefan", "text": "Heute Abend. Gegen acht. Im Wald. Mit Hunden. Ich muss mich ... vorbereiten.", "emotion": "nervous", "thought": true}}
       ],
