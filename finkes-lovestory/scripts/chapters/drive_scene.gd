@@ -35,17 +35,18 @@ func build_world() -> void:
 	var stefan := Actor.create("Stefan", "meeting")
 	car.add_child(stefan)
 	stefan.position = Vector3(0.36, 0.02, -0.3)
-	stefan.rig.set_pose("sit")
+	stefan.rig.set_pose("drive")
 	stefan.rig.set_sunglasses(true)
 	actors["Stefan"] = stefan
 	set_player("Stefan")
 	player.footsteps = false
-	# Smoky auf dem Rücksitz, Kopf am Fenster
+	# Smoky auf dem Rücksitz hinter dem Fahrer (Kamera-Seite), Kopf zum offenen Fenster
 	smoky_rig = DogRig.new()
 	smoky_rig.setup(Data.character("Smoky"))
 	car.add_child(smoky_rig)
-	smoky_rig.position = Vector3(-0.3, 0.55, -0.9)
-	smoky_rig.scale = Vector3.ONE * 0.85
+	smoky_rig.position = Vector3(0.2, 0.73, -1.02)
+	smoky_rig.rotation.y = 1.15
+	smoky_rig.scale = Vector3.ONE * 0.78
 	smoky_rig.pose = "sit"
 	smoky_rig.excitement = 1.0
 	_place_car(0.0)
@@ -154,6 +155,8 @@ func _process(delta: float) -> void:
 	progress += delta / DURATION
 	_place_car(progress)
 	smoky_rig.excitement = 1.0
+	# Nase in den Fahrtwind: Blick schräg nach vorn aus dem Seitenfenster
+	smoky_rig.look_target = car.to_global(Vector3(2.5, 1.0, 1.2))
 	if progress >= 1.0:
 		drive_finish()
 

@@ -960,13 +960,24 @@ func _process(delta: float) -> void:
 
 	# --- Grundhaltung ---
 	match pose:
-		"sit", "sit_lean":
+		"sit", "sit_lean", "drive":
 			hip_y = 0.5
 			r["hip_l"] = Vector3(-1.45, 0, 0.06)
 			r["hip_r"] = Vector3(-1.45, 0, -0.06)
 			r["kn_l"] = Vector3(1.4, 0, 0)
 			r["kn_r"] = Vector3(1.4, 0, 0)
-			if pose == "sit_lean":
+			if pose == "drive":
+				# Autofahrer: Beine nach vorn in den Fußraum gestreckt, Hände am Lenkrad
+				r["hip_l"] = Vector3(-1.5, 0, 0.08)
+				r["hip_r"] = Vector3(-1.5, 0, -0.08)
+				r["kn_l"] = Vector3(0.22, 0, 0)
+				r["kn_r"] = Vector3(0.18, 0, 0)
+				r["spine"] = Vector3(-0.1, 0, 0)
+				r["sh_l"] = Vector3(-1.0, 0, 0.18)
+				r["sh_r"] = Vector3(-1.0, 0, -0.18)
+				r["el_l"] = Vector3(-0.55, 0, 0)
+				r["el_r"] = Vector3(-0.55, 0, 0)
+			elif pose == "sit_lean":
 				r["spine"] = Vector3(-0.28, 0, 0)
 				r["sh_l"] = Vector3(0.1, 0, 0.95)
 				r["sh_r"] = Vector3(0.1, 0, -0.95)

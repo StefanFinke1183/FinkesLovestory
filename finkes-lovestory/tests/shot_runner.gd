@@ -70,6 +70,11 @@ func _scene(id: String) -> void:
 			cb.director.cut("_shot_face")
 			await _wait(0.6)
 			await _save(id + "_face")
+		if id == "ch01_drive":
+			for shot in ["side", "inside"]:
+				cb.director.cut(shot)
+				await _wait(0.6)
+				await _save(id + "_" + shot)
 
 
 func _lineup() -> void:
