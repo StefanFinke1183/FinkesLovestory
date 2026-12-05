@@ -98,6 +98,9 @@ static func build(parent: Node, preset_name: String, interior: bool) -> Dictiona
 	we.environment = env
 	we.add_to_group("game_env")
 	we.set_meta("allow_volumetric_fog", float(p.get("vfog_density", 0.0)) > 0.0)
+	# SDFGI nur draußen: in geschlossenen Räumen verdecken Wände und Decke das Himmelslicht,
+	# und das Füllicht wird bei SDFGI abgeschaltet – Innenräume wurden auf "Ultra" fast schwarz.
+	we.set_meta("allow_sdfgi", not interior)
 	parent.add_child(we)
 
 	var sun := DirectionalLight3D.new()
