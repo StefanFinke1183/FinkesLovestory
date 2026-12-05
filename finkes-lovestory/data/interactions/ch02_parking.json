@@ -1,0 +1,74 @@
+{
+  "scene": "ch02_parking",
+  "hotspots": {
+    "denise": {
+      "label": "Denise",
+      "look": "Denise. Blonde, schulterlange Wellen, schwarze Brille. Sie lächelt. Ich auch – glaube ich.",
+      "use": [
+        {"if": ["!ch2_greeted"], "do": ["call:ch2_greet"]},
+        {"if": ["!ch2_smoky_out"], "do": ["dialogue:ch2_no_smoky"]},
+        {"if": ["!ch2_dogs_ok"], "do": ["dialogue:ch2_dogs"]},
+        {"do": [{"speaker": "Denise", "text": "Wollen wir? Das Schild da vorne ist der Einstieg.", "emotion": "smile"}]}
+      ],
+      "items": {
+        "water_bottle": [{"do": [{"speaker": "Stefan", "text": "Auch einen Schluck Wasser? Bei der Hitze.", "emotion": "smile"}, {"speaker": "Denise", "text": "Danke, ich hab selbst was dabei. Aber nett, dass du fragst.", "emotion": "happy"}]}],
+        "treats": [{"do": [{"speaker": "Denise", "text": "Leckerlis sind für die Hunde, nicht für mich. Aber danke.", "emotion": "laugh", "gesture": "laugh"}]}]
+      }
+    },
+    "meetdog": {
+      "label": "{dog}",
+      "look": "{dog}. Neugierige Nase, wachsamer Blick. Erst mal Abstand – er soll mich in Ruhe kennenlernen.",
+      "use": [
+        {"if": ["!ch2_greeted"], "do": [{"speaker": "@player", "text": "Erst begrüße ich Denise. Dann ihren Hund. Reihenfolge ist wichtig.", "emotion": "smile", "thought": true}]},
+        {"if": ["!ch2_smoky_out"], "do": [{"speaker": "@player", "text": "Ich hole erst Smoky. Dann lernen sich die beiden kennen.", "emotion": "smile", "thought": true}]},
+        {"if": ["!ch2_dogs_ok"], "do": ["dialogue:ch2_dogs"]},
+        {"do": [{"speaker": "@player", "text": "Ich lasse {dog} an meiner Hand schnuppern. Er wedelt. Bestanden.", "emotion": "happy"}, "gesture:@dog|tilt"]}
+      ],
+      "items": {
+        "treats": [
+          {"if": ["!ch2_dogs_ok"], "do": [{"speaker": "Denise", "text": "Lieber erst, wenn die beiden sich beschnuppert haben – sonst gibt's Futterneid.", "emotion": "smile"}]},
+          {"do": [{"speaker": "Denise", "text": "Na gut, eins. {dog} wird dich ab jetzt lieben.", "emotion": "laugh"}, "gesture:@dog|bark"]}
+        ]
+      }
+    },
+    "smoky": {
+      "label": "Smoky",
+      "visible_if": ["ch2_smoky_out"],
+      "look": "Smoky zittert vor Aufregung. Ein neuer Hund! Ein neuer Wald! Ein neuer Mensch!",
+      "use": [
+        {"if": ["!ch2_dogs_ok"], "do": ["dialogue:ch2_dogs"]},
+        {"do": [{"speaker": "@player", "text": "Braver Hund. Benimm dich, ja?", "emotion": "smile", "gesture": "pet"}, {"speaker": "Smoky", "text": "*wedelt. Verspricht nichts.*"}]}
+      ],
+      "items": {
+        "water_bottle": [{"do": [{"speaker": "@player", "text": "Ein Schluck Wasser für dich, Smoky.", "emotion": "smile", "gesture": "give"}, {"speaker": "Smoky", "text": "*schlabbert die Hälfte daneben*"}]}]
+      }
+    },
+    "corsa": {
+      "label": "Mein Corsa",
+      "look": "Mein alter grüner Corsa. Treu, laut, und hinten sitzt ein ungeduldiger Hund.",
+      "use": [
+        {"if": ["ch2_smoky_out"], "do": [{"speaker": "@player", "text": "Abgeschlossen. Den Schlüssel hab ich.", "emotion": "smile"}]},
+        {"if": ["has:leash"], "do": [{"speaker": "@player", "text": "Leine dran – und raus mit dir, Smoky.", "emotion": "smile"}, "call:smoky_out", "remove_item:leash"]},
+        {"do": [{"speaker": "@player", "text": "Ohne Leine lasse ich Smoky hier nicht raus.", "emotion": "thinking"}]}
+      ],
+      "items": {
+        "leash": [{"if": ["!ch2_smoky_out"], "do": ["call:smoky_out", "remove_item:leash"]}],
+        "car_key": [{"do": [{"speaker": "@player", "text": "Auf, zu, auf. Funktioniert. Ich bin nicht nervös. Gar nicht.", "emotion": "nervous"}]}]
+      }
+    },
+    "c1": {"label": "Roter Kleinwagen", "look": "Denises roter Kleinwagen. Klein, rot, unübersehbar. Wie praktisch.", "use": "Das ist nicht mein Auto. Lieber nicht anfassen."},
+    "house": {"label": "Rotes Backsteinhaus", "look": "Das rote Backsteinhaus an der scharfen Kurve. Wir meinen tatsächlich dasselbe.", "use": "Hier wohnt jemand. Ich klingele lieber nicht."},
+    "road": {"label": "Scharfe Kurve", "look": "Die scharfe Kurve. Ab jetzt mein liebster Orientierungspunkt.", "use": "Da komme ich gerade her.", "walk": false},
+    "sign": {"label": "Wegweiser", "look": "„Waldweg – Rundwege ab Parkplatz. Hunde bitte an die Leine.“", "use": "Hier geht's los."},
+    "trail": {
+      "label": "Waldweg",
+      "look": "Der Einstieg in den Wald. Kühle Luft, goldenes Licht zwischen den Stämmen.",
+      "use": [
+        {"if": ["ch2_dogs_ok"], "do": ["set:ch2_done", "call:ch2_to_forest"]},
+        {"if": ["!ch2_greeted"], "do": [{"speaker": "@player", "text": "Ohne Denise? Ganz sicher nicht. Erst mal begrüßen.", "emotion": "amused", "thought": true}]},
+        {"if": ["!ch2_smoky_out"], "do": [{"speaker": "@player", "text": "Smoky sitzt noch im Auto. Der würde mir das nie verzeihen.", "emotion": "laugh", "thought": true}]},
+        {"do": [{"speaker": "@player", "text": "Erst sollen sich die Hunde in Ruhe kennenlernen. Dann laufen alle entspannter.", "emotion": "thinking", "thought": true}]}
+      ]
+    }
+  }
+}

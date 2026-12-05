@@ -1,0 +1,12 @@
+{
+  "_doc": "Tagebucheinträge (Zusammenfassungen, keine Originalzitate).",
+  "entries": {
+    "prolog_treffpunkt": {"title": "Ein Treffpunkt im Wald", "text": "Denise kennt Gut Schede und geht dort oft spazieren. Wald, kleiner Parkplatz, rotes Steinhaus – das könnte passen."},
+    "prolog_hundegespraeche": {"title": "Hundegespräche", "text": "Smoky weiß noch nicht, dass er bald jemanden kennenlernt."},
+    "ch2_hunde": {"title": "Zwei Hunde, ein guter Anfang", "text": "Abstand, lockere Leinen und ruhige Stimmen – und die Hunde verstehen sich."},
+    "ch3_gruen": {"title": "Lieber grün als Großstadt", "text": "Auf der Bank am Hang: Beide mögen den Wald mehr als jede große Stadt."},
+    "ch3_aussicht": {"title": "Der Aussichtspunkt", "text": "Ein Vogel zieht übers Tal. Keiner von beiden will, dass der Abend endet."},
+    "ch4_album": {"title": "Das kleine Album", "text": "Gemeinsame Interessen, das erste Wiedersehen, Vertrautheit – drei Seiten voller Erinnerungen."},
+    "ch5_antwort": {"title": "Die Antwort", "text": "8. Juli 2015, 12:56 Uhr. Eine Frage, eine Antwort – und zwei pochende Herzen."}
+  }
+}

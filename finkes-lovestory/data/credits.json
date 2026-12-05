@@ -1,0 +1,10 @@
+{
+  "dedication": "Für Denise – unsere Geschichte",
+  "sections": [
+    {"title": "Eine Geschichte von", "lines": ["Stefan & Denise", "mit Smoky und Racker"]},
+    {"title": "Grundlage", "lines": ["Story- und Gamedesign-Dokument „Alles begann mit einem Spaziergang“", "Originalnachrichten vom 2. bis 8. Juli 2015 (freigegebene Ausschnitte)", "Szenen und Dialoge außerhalb der Originalnachrichten sind dramaturgische Fiktion."]},
+    {"title": "Umsetzung", "lines": ["Spiel-Engine: Godot Engine 4 (MIT-Lizenz)", "Figuren, Hunde, Umgebungen, Shader: prozedural erzeugt", "Musik & Geräusche: zur Laufzeit synthetisiert", "Programmierung & Gestaltung mit Unterstützung von Claude (Anthropic)"]},
+    {"title": "Hinweise", "lines": ["Keine Logos oder Markenzeichen Dritter.", "Der Messenger im Spiel ist eine eigene, generische Oberfläche."]},
+    {"title": "", "lines": ["Manchmal beginnt eine große Geschichte mit einem Spaziergang.", "Und manchmal braucht es nur eine Frage."]}
+  ]
+}

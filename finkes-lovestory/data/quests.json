@@ -1,0 +1,50 @@
+{
+  "_doc": "Ziele pro Szene. Aktiv ist das erste Ziel, dessen 'if' erfüllt und dessen 'done' noch nicht erfüllt ist. Die IDs verweisen auf hints.json.",
+  "scenes": {
+    "prologue": [
+      {"id": "prolog_read", "text": "Lies Denises Nachricht auf dem Handy.", "if": [], "done": ["prolog_clues_found"]},
+      {"id": "prolog_map", "text": "Finde auf der Karte euren möglichen Treffpunkt.", "if": ["prolog_clues_found"], "done": ["prolog_map_done"]},
+      {"id": "prolog_window", "text": "Durchatmen – schau aus dem Fenster.", "if": ["prolog_map_done"], "done": ["ch1_started"]}
+    ],
+    "ch01_home": [
+      {"id": "ch1_phone", "text": "Schau aufs Handy – hat Denise geantwortet?", "if": [], "done": ["ch1_date_set"]},
+      {"id": "ch1_pack", "text": "Pack für den Spaziergang: Wasser, Leine und Autoschlüssel.", "if": ["ch1_date_set"], "done": ["has:water_bottle", "has:leash", "has:car_key"]},
+      {"id": "ch1_map", "text": "Kläre am Laptop, welcher Parkplatz gemeint ist.", "if": ["ch1_date_set"], "done": ["ch1_meeting_point"]},
+      {"id": "ch1_leave", "text": "Alles dabei? Dann los – zur Wohnungstür.", "if": ["ch1_meeting_point"], "done": ["ch1_done"]}
+    ],
+    "ch01_drive": [
+      {"id": "drive_enjoy", "text": "Genieß die Fahrt – klick auf Dinge am Straßenrand, wenn du magst.", "if": [], "done": ["drive_done"]}
+    ],
+    "ch02_parking": [
+      {"id": "ch2_greet", "text": "Begrüße Denise.", "if": [], "done": ["ch2_greeted"]},
+      {"id": "ch2_smoky", "text": "Hol Smoky aus dem Corsa – mit Leine.", "if": [], "done": ["ch2_smoky_out"]},
+      {"id": "ch2_dogs", "text": "Lass die Hunde sich in Ruhe kennenlernen (sprich mit Denise).", "if": [], "done": ["ch2_dogs_ok"]},
+      {"id": "ch2_trail", "text": "Geht gemeinsam zum Waldweg beim Schild.", "if": [], "done": ["ch2_done"]}
+    ],
+    "ch03_forest": [
+      {"id": "ch3_fork", "text": "Entscheidet euch an der alten Holztafel für einen Weg.", "if": [], "done": ["ch3_path_chosen"]},
+      {"id": "ch3_talk", "text": "Unterhalte dich unterwegs mit Denise (mindestens zwei Themen).", "if": [], "done": ["count:talk_topics>=2"]},
+      {"id": "ch3_clearing", "text": "Geht weiter zur Lichtung.", "if": [], "done": ["ch3_talked"]},
+      {"id": "ch3_tangle", "text": "Entwirre die Schleppleine am Baumstumpf.", "if": [], "done": ["ch3_tangle_solved"]},
+      {"id": "ch3_view", "text": "Geht zum Aussichtspunkt.", "if": [], "done": ["ch3_done"]}
+    ],
+    "ch04_home": [
+      {"id": "ch4_msg", "text": "Schreib Denise, dass du gut zu Hause angekommen bist.", "if": [], "done": ["ch4_messaged"]},
+      {"id": "ch4_lamp", "text": "Licht aus – an der Stehlampe neben dem Sofa.", "if": [], "done": ["ch4_home_done"]}
+    ],
+    "ch04_denise": [
+      {"id": "ch4_items", "text": "Sammle drei Erinnerungen fürs Album: bei Racker, an der Pinnwand und auf dem Handy.", "if": ["!ch4_album_done"], "done": ["has:memory_treat", "has:memory_map", "has:memory_chat"]},
+      {"id": "ch4_album", "text": "Ordne die Erinnerungen im Album auf dem Karton.", "if": [], "done": ["ch4_done"]}
+    ],
+    "ch05_stefan": [
+      {"id": "ch5_ask", "text": "Nimm das Handy und formuliere die Frage.", "if": [], "done": ["stefan_question_sent"]}
+    ],
+    "ch05_denise": [
+      {"id": "ch5_phone", "text": "Das Handy vibriert – schau nach, wer schreibt.", "if": [], "done": ["relationship_confirmed"]}
+    ],
+    "ch05_stefan_answer": [],
+    "epilogue": [
+      {"id": "epi_bench", "text": "Setz dich mit Denise auf die Bank am Aussichtspunkt.", "if": [], "done": ["game_complete"]}
+    ]
+  }
+}

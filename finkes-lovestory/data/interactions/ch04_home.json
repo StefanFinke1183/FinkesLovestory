@@ -1,0 +1,28 @@
+{
+  "scene": "ch04_home",
+  "hotspots": {
+    "phone": {
+      "label": "Smartphone",
+      "look": "Das Handy. Es ist 22:20 Uhr.",
+      "use": [
+        {"if": ["!ch4_messaged"], "do": ["cam:phone_close", "phone:ch4_home", "cam_release"]},
+        {"do": [{"speaker": "@player", "text": "„Ich fand es auch sehr schön.“ Ja. Ich les es einfach noch einmal.", "emotion": "love"}, "phone:archive"]}
+      ]
+    },
+    "lamp": {
+      "label": "Stehlampe",
+      "look": "Warmes Licht. Passt zum Abend.",
+      "use": [
+        {"if": ["ch4_messaged"], "do": ["set:ch4_home_done", "call:ch4_to_denise"]},
+        {"do": [{"speaker": "@player", "text": "Noch nicht. Erst will ich Denise schreiben.", "emotion": "smile"}]}
+      ]
+    },
+    "smoky": {"label": "Smoky", "look": "Smoky schläft tief und fest. Und er riecht nach Wald.", "use": [{"do": [{"speaker": "@player", "text": "Gut gemacht heute, Großer. Ganz ehrlich: Du warst der Star.", "emotion": "tender", "gesture": "pet"}, {"speaker": "Smoky", "text": "*klopft im Schlaf einmal mit dem Schwanz*"}]}]},
+    "window": {"label": "Fenster", "look": "Draußen ist es endlich kühl. Irgendwo da hinten ist der Wald.", "use": "Grillen zirpen. Ein perfekter Sommerabend."},
+    "sofa": {"label": "Sofa", "look": "Gleich. Erst das Handy.", "use": "Wenn ich mich jetzt setze, schlafe ich hier ein."},
+    "door": {"label": "Wohnungstür", "look": "Hinter mir zu. Und trotzdem bin ich mit dem Kopf noch im Wald.", "use": "Für heute bin ich genug unterwegs gewesen."},
+    "tv": {"label": "Fernseher", "look": "Das Standby-Lämpchen leuchtet. Sonst nichts.", "use": "Fernsehen? Nach so einem Abend?"},
+    "kitchen": {"label": "Küchenzeile", "look": "Die leere Trinkflasche steht wieder an der Spüle.", "use": "Ein Glas Wasser. Danke, Küche."},
+    "picture": {"label": "Bild", "look": "Wald, Wiese, Himmel. Heute fühlt sich das Bild anders an.", "use": "Ich glaube, ich weiß jetzt, warum ich es gekauft habe."}
+  }
+}

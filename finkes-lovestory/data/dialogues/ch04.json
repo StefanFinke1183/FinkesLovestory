@@ -1,0 +1,63 @@
+{
+  "chapter": "ch04",
+  "dialogues": {
+    "ch4_home_intro": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "So. Zuhause.", "emotion": "tender", "next": "b"},
+        "b": {"speaker": "Smoky", "text": "*trottet ohne Umwege ins Körbchen. Waldluft macht müde.*", "next": "c"},
+        "c": {"speaker": "Stefan", "text": "Was für ein Abend. Wir haben über alles Mögliche geredet – und keiner von uns hat auf die Uhr geschaut.", "emotion": "love", "next": "d"},
+        "d": {"speaker": "Stefan", "text": "Ich sollte ihr schreiben. Nicht zu früh, nicht zu spät ... also: jetzt. Das Handy ist auf dem Couchtisch.", "emotion": "shy", "thought": true}
+      }
+    },
+    "ch4_after_message": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Okay. Licht aus. Die Stehlampe neben dem Sofa.", "emotion": "smile", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Schlafen werde ich zwar nicht. Aber man kann's ja versuchen.", "emotion": "amused", "thought": true}
+      }
+    },
+    "ch4_denise_intro": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Noch eine Wand. Dann ist das Zimmer fertig. Theoretisch.", "emotion": "determined", "next": "b"},
+        "b": {"speaker": "Racker", "text": "*liegt auf der alten Decke und verfolgt jede Bewegung der Farbrolle*", "next": "c"},
+        "c": {"speaker": "Denise", "text": "Racker, du guckst, als würdest du gleich mitstreichen wollen.", "emotion": "laugh", "look_at": "Racker", "next": "d"},
+        "d": {"speaker": "Denise", "text": "Ich bin heute sowieso nicht ganz bei der Sache. Ich denk die ganze Zeit an Freitag. An den Wald. An ...", "emotion": "shy", "thought": true, "next": "e"},
+        "e": {"speaker": "Denise", "text": "Konzentration! Vielleicht sortiere ich zwischendurch mal das kleine Album. Erinnerungen an die letzten Tage.", "emotion": "smile", "thought": true}
+      }
+    },
+    "ch4_racker": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Racker", "text": "*springt auf, wedelt mit dem ganzen Hinterteil*", "bark": true, "next": "menu"},
+        "menu": {"choices": [
+          {"text": "Racker von der Hundeschule erzählen", "next": "school", "once": true},
+          {"text": "Racker kraulen", "next": "pet"},
+          {"text": "Weiterstreichen", "next": "bye"}
+        ]},
+        "school": {"speaker": "Denise", "text": "Stefan geht mit Smoky auch zur Hundeschule. Vielleicht gehen wir mal zusammen. Was meinst du?", "emotion": "shy", "look_at": "Racker", "next": "school2"},
+        "school2": {"speaker": "Racker", "text": "*legt den Kopf schief und schnuppert an der Leckerli-Tüte in Denises Hosentasche*", "effects": ["gesture:Racker|tilt"], "next": "school3"},
+        "school3": {"speaker": "Denise", "text": "Typisch. Hunde, Leckerlis, Spaziergänge – damit hat bei uns eigentlich alles angefangen.", "emotion": "tender", "next": "school4"},
+        "school4": {"conditions": ["!has:memory_treat"], "speaker": "Denise", "text": "Das kommt ins Album: ein Leckerli. Für die gemeinsamen Interessen.", "emotion": "happy", "effects": ["add_item:memory_treat"], "next": "menu", "else": "menu"},
+        "pet": {"speaker": "Denise", "text": "Na, mein Schatz? Du bist der beste Bauleiter der Welt.", "emotion": "happy", "gesture": "pet", "effects": ["emotion:Racker|happy"], "next": "menu"},
+        "bye": {"speaker": "Denise", "text": "Leg dich wieder hin, Racker. Gleich gibt's Abendessen.", "emotion": "smile"}
+      }
+    },
+    "ch4_pinboard": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Die Wanderkarte von Gut Schede. Ich hab mit Kuli den Rundweg nachgezogen. Und ein kleines Kreuz am Aussichtspunkt gemacht.", "emotion": "tender", "next": "b"},
+        "b": {"speaker": "Denise", "text": "Ein bisschen kitschig. Aber es bleibt ja unter uns.", "emotion": "shy", "effects": ["add_item:memory_map"]}
+      }
+    },
+    "ch4_album_done": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Gemeinsame Interessen. Erstes Wiedersehen. Vertrautheit.", "emotion": "tender", "next": "b"},
+        "b": {"speaker": "Denise", "text": "Wenn man das so sieht ... ist das schon ziemlich viel für ein paar Tage.", "emotion": "love", "next": "c"},
+        "c": {"speaker": "Racker", "text": "*seufzt zufrieden auf seiner Decke*", "effects": ["journal:ch4_album"]}
+      }
+    }
+  }
+}

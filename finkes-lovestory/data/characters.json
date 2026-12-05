@@ -1,0 +1,49 @@
+{
+  "_doc": "Zentrale, verbindliche Figurendefinition (aus dem Character Sheet abgeleitet). Gesichter/Frisuren/Proportionen werden NUR hier definiert, damit sie in allen Szenen identisch bleiben. Outfits wechseln nur bei Szenen-/Tageswechsel.",
+  "characters": {
+    "Stefan": {
+      "kind": "human", "display_name": "Stefan", "ui_color": "#9fc6e8",
+      "models": {"home": "res://assets/characters/Stefan_home.glb", "meeting": "res://assets/characters/Stefan_meeting.glb", "july8": "res://assets/characters/Stefan_july8.glb"},
+      "height": 1.82, "build": "male", "idle_style": "pockets", "walk_speed": 1.45,
+      "skin": "#e6b593", "lip": "#b9725f",
+      "hair": "#94643a", "hair_light": "#b5824f", "hair_style": "short_curly", "brow": "#7a5232",
+      "eyes": "#7d98ab", "beard": true, "beard_color": "#8a5b34", "glasses": false,
+      "outfits": {
+        "home": {"top_style": "tshirt", "top": "#7d7d83", "pants": "#3d5d8a", "shoes": "#6b4428", "sole": "#3a2a1c"},
+        "meeting": {"top_style": "jacket_open", "top": "#7d7d83", "jacket": "#2e2622", "pants": "#3d5d8a", "shoes": "#6b4428", "sole": "#3a2a1c"},
+        "july8": {"top_style": "tshirt", "top": "#3c4a66", "pants": "#3d5d8a", "shoes": "#6b4428", "sole": "#3a2a1c"}
+      }
+    },
+    "Denise": {
+      "kind": "human", "display_name": "Denise", "ui_color": "#f2b8c6",
+      "models": {"meeting": "res://assets/characters/Denise_meeting.glb", "renovation": "res://assets/characters/Denise_meeting.glb"},
+      "height": 1.68, "build": "female", "idle_style": "behind", "walk_speed": 1.4,
+      "skin": "#f0c8ab", "lip": "#c4767a",
+      "hair": "#d1a35c", "hair_light": "#e8c98c", "hair_style": "side_pony", "brow": "#a07a45",
+      "eyes": "#6b92b8", "beard": false, "glasses": true, "glasses_style": "rect", "watch": true,
+      "outfits": {
+        "meeting": {"top_style": "tshirt", "top": "#77787c", "pants": "#46679a", "shoes": "#ece9e2", "sole": "#bdb8ae"},
+        "renovation": {"top_style": "tshirt", "top": "#8b8e93", "pants": "#3f5f8c", "shoes": "#9a9a9a", "sole": "#6a6a6a", "paint_speckles": true}
+      }
+    },
+    "Smoky": {
+      "kind": "dog", "display_name": "Smoky", "ui_color": "#e0b070", "owner": "Stefan",
+      "coat": "#b4793a", "secondary": "#dcab6c", "ear": "#8f5a2a", "paws": "#c48a4a", "pattern": "solid",
+      "light_muzzle": true, "ears": "floppy", "collar": "#2e241c", "eye": "#3a2416", "size": 1.0, "bark_pitch": 0.95
+    },
+    "Racker": {
+      "kind": "dog", "display_name": "Racker", "ui_color": "#cfd6e0", "owner": "Denise",
+      "coat": "#18181b", "secondary": "#f2efe8", "ear": "#18181b", "paws": "#f2efe8", "pattern": "black_white",
+      "ears": "semi", "collar": "#a83232", "eye": "#2a1a10", "size": 0.9, "bark_pitch": 1.15
+    },
+    "Rock": {
+      "kind": "dog", "display_name": "Rock", "ui_color": "#c9c4bc", "owner": "Denises Eltern",
+      "_doc": "Laut Auftraggeber schwarz-weiß wie Racker und ihm ähnlich; zur Unterscheidung etwas größer, Schlappohren, blaues Halsband.",
+      "coat": "#1c1c1f", "secondary": "#f0ede6", "ear": "#1c1c1f", "paws": "#f0ede6", "pattern": "black_white",
+      "ears": "floppy", "collar": "#2f5f9a", "eye": "#2e2014", "size": 1.06, "bark_pitch": 0.85
+    },
+    "Erzähler": {"kind": "none", "display_name": "Erzählerin", "ui_color": "#f2dcb8"},
+    "Hinweis": {"kind": "none", "display_name": "Hinweis", "ui_color": "#f2b35b"},
+    "System": {"kind": "none", "display_name": "", "ui_color": "#c9c0b0"}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "chapter": "epilogue",
+  "_doc": "Epilog als Wald-Erinnerung – dramaturgische Fiktion, keine belegte Begebenheit.",
+  "dialogues": {
+    "epi_intro": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Erzähler", "text": "Eine Erinnerung an den Wald. Derselbe Aussichtspunkt, dasselbe goldene Licht.", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Fünf Tage. Vom ersten Spaziergang bis zu einer einzigen Frage.", "emotion": "tender", "thought": true, "next": "c"},
+        "c": {"speaker": "Denise", "text": "Und einer ganz einfachen Antwort.", "emotion": "love", "thought": true, "next": "d"},
+        "d": {"speaker": "Hinweis", "text": "Setz dich mit Denise auf die Bank am Aussichtspunkt."}
+      }
+    },
+    "epi_bench": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Du hättest mich das auch hier fragen können, weißt du.", "emotion": "amused", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Ich weiß. Ich konnte nur nicht mehr warten.", "emotion": "shy", "gesture": "scratch_head", "next": "c"},
+        "c": {"speaker": "Denise", "text": "Hab ich gemerkt.", "emotion": "laugh", "gesture": "laugh", "next": "d"},
+        "d": {"speaker": "Stefan", "text": "Ich les es mir trotzdem noch mal durch. Alles. Von Anfang an.", "emotion": "love", "effects": ["pose:Stefan|phone_on"]}
+      }
+    },
+    "epi_denise": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Komm, setz dich. Die Sonne ist gleich weg.", "emotion": "tender"}
+      }
+    }
+  }
+}

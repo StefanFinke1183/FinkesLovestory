@@ -1,0 +1,45 @@
+{
+  "scene": "prologue",
+  "hotspots": {
+    "phone": {
+      "label": "Smartphone",
+      "look": "Mein Handy. Seit gestern das wichtigste Gerät der Welt.",
+      "use": [
+        {"if": ["!prolog_clues_found"], "do": ["cam:phone_close", "phone:prolog", "cam_release"]},
+        {"if": ["prolog_clues_found", "!prolog_map_done"], "do": ["map:prolog"]},
+        {"do": [{"speaker": "@player", "text": "Ich hab's jetzt dreimal gelesen. Viermal. Gut, fünfmal.", "emotion": "amused"}, "phone:archive"]}
+      ]
+    },
+    "window": {
+      "label": "Fenster",
+      "look": "Sommer. Richtig Sommer. Hinten am Horizont sieht man den Wald.",
+      "use": [
+        {"if": ["prolog_map_done"], "do": ["dialogue:prolog_end", "call:prolog_end"]},
+        {"do": [{"speaker": "@player", "text": "Gleich. Erst will ich wissen, was Denise geschrieben hat.", "emotion": "smile"}]}
+      ]
+    },
+    "tv": {
+      "label": "Fernseher",
+      "look": "Läuft eh nichts. Und ich würde sowieso nur aufs Handy schauen.",
+      "use": "Nee. Heute bin ich nicht im Fernsehmodus."
+    },
+    "shelf": {
+      "label": "Bücherregal",
+      "look": "Krimis, ein Hundebuch mit Eselsohren und ein Reiseführer, den ich nie benutzt habe.",
+      "use": [{"do": [{"speaker": "@player", "text": "„Der Hund und seine Sprache“. Kapitel 4: Wie man einen ersten Eindruck nicht vermasselt. Passt.", "emotion": "amused", "gesture": "nod"}]}]
+    },
+    "kitchen": {"label": "Küchenzeile", "look": "Die Küche. Aufgeräumt. Für meine Verhältnisse.", "use": "Ich hab keinen Hunger. Ich hab Herzklopfen."},
+    "fridge": {"label": "Kühlschrank", "look": "Zettel am Kühlschrank: „Hundefutter kaufen!“ – zweimal unterstrichen.", "use": "Kalte Luft. Herrlich. Aber das löst mein Problem nicht."},
+    "desk": {"label": "Schreibtisch", "look": "Laptop, Notizbuch, ein Stift, der nie da ist, wenn man ihn braucht.", "use": "Arbeiten? Heute? Keine Chance."},
+    "sofa": {"label": "Sofa", "look": "Mein Sofa. Smoky behauptet, es sei seins.", "use": "Hinsetzen bringt nichts. Ich steh eh gleich wieder auf."},
+    "picture": {"label": "Bild", "look": "Ein Landschaftsbild. Wald, Wiese, Himmel. Ich hab eindeutig ein Thema.", "use": "Hängt gerade. Zum ersten Mal überhaupt."},
+    "lamp": {"label": "Stehlampe", "look": "Brauch ich erst heute Abend.", "use": "Es ist taghell. Ich lass sie aus."},
+    "plant": {"label": "Zimmerpflanze", "look": "Lebt noch. Ein kleines Wunder.", "use": "Ich hab sie heute schon gegossen. Aus Nervosität."},
+    "door": {"label": "Wohnungstür", "look": "Raus? Noch nicht. Erst mal das Handy.", "use": "Wohin denn? Ich weiß ja noch gar nicht, wo wir uns treffen."},
+    "smoky": {
+      "label": "Smoky",
+      "look": "Smoky. Braun, treu, und gerade sehr beschäftigt mit Nichtstun.",
+      "use": [{"do": ["dialogue:prolog_smoky"]}]
+    }
+  }
+}

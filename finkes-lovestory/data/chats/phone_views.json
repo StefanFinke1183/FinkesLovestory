@@ -1,0 +1,122 @@
+{
+  "_doc": "Ablauf der Handy-Ansichten. Schritte: msg (Nachricht erscheint), compose (Spieler wählt Formulierung – gesendet wird IMMER die historische Originalnachricht), clues (Hinweise im Text markieren), line (Untertitel/innerer Monolog), time_overlay, wait, effects. 'options' in compose sind dramaturgische Fiktion.",
+  "views": {
+    "archive": {
+      "owner": "Stefan", "contact": "Denise", "clock": "", "status": "zuletzt online",
+      "history": "unlocked", "sequence": [], "close_label": "Handy weglegen"
+    },
+    "prolog": {
+      "owner": "Stefan", "contact": "Denise", "clock": "17:10", "status": "online",
+      "history": "unlocked",
+      "sequence": [
+        {"msg": "chat_2015_07_02_1652_stefan", "delay": 0.4},
+        {"msg": "chat_2015_07_02_1706_denise", "delay": 0.6, "typing": 1.6},
+        {"line": {"speaker": "Stefan", "text": "Sie kennt Gut Schede. Sie geht da sogar oft spazieren. Das ist ... ein sehr gutes Zeichen.", "emotion": "happy", "thought": true}},
+        {"msg": "note_2015_07_02_topics", "delay": 0.4},
+        {"clues": ["Wald", "Parkplatz", "rotes Steinhaus"], "banner": "Markiere die drei Hinweise auf euren möglichen Treffpunkt:"}
+      ],
+      "on_complete": ["set:prolog_clues_found", "map:prolog", "dialogue:prolog_after_map"]
+    },
+    "ch1_morning": {
+      "owner": "Stefan", "contact": "Denise", "clock": "10:52", "status": "online",
+      "history": "unlocked",
+      "sequence": [
+        {"line": {"speaker": "Stefan", "text": "Sie fragt, wann ich Zeit hätte. Wochenende? Oder ...", "emotion": "thinking", "thought": true}},
+        {"compose": {"prompt": "Was schlägst du vor?", "options": ["Spontan heute Abend vorschlagen", "Lässig heute Abend in den Raum stellen", "Mutig sein: heute Abend!"], "options_are_fiction": true, "msg": "chat_2015_07_03_1053_stefan"}},
+        {"msg": "chat_2015_07_03_denise_abend", "typing": 1.8},
+        {"line": {"speaker": "Stefan", "text": "Sie fragt zurück. Das ist kein Nein. Das ist ein Gegen-Ja!", "emotion": "laugh", "thought": true}},
+        {"msg": "chat_2015_07_03_1056_denise", "typing": 1.6, "delay": 0.6},
+        {"msg": "note_2015_07_03_plan", "delay": 0.6},
+        {"msg": "note_2015_07_03_dog_rock", "delay": 0.3, "if": ["dog:Rock"]},
+        {"msg": "note_2015_07_03_dog_racker", "delay": 0.3, "if": ["dog:Racker"]},
+        {"line": {"speaker": "Stefan", "text": "Heute Abend. Gegen acht. Im Wald. Mit Hunden. Ich muss mich ... vorbereiten.", "emotion": "nervous", "thought": true}}
+      ],
+      "on_complete": ["set:ch1_date_set", "call:ch1_evening"]
+    },
+    "ch1_1918": {
+      "owner": "Stefan", "contact": "Denise", "clock": "19:18", "status": "online",
+      "history": "unlocked",
+      "sequence": [
+        {"msg": "note_2015_07_03_1918", "delay": 0.3},
+        {"line": {"speaker": "Stefan", "text": "Dasselbe rote Backsteinhaus ... Ich sollte auf der Karte nachsehen, welcher Parkplatz wirklich passt.", "emotion": "thinking", "thought": true}}
+      ],
+      "on_complete": ["set:ch1_note_1918"]
+    },
+    "ch2_arrive": {
+      "owner": "Stefan", "contact": "Denise", "clock": "19:52", "status": "online",
+      "history": "unlocked",
+      "sequence": [
+        {"compose": {"prompt": "Kurz Bescheid geben:", "options": ["Sind da 😊"], "options_are_fiction": false, "msg": "chat_2015_07_03_1952_stefan"}}
+      ],
+      "auto_close": true, "auto_close_delay": 1.2,
+      "on_complete": ["set:ch2_sent_arrival"]
+    },
+    "ch4_home": {
+      "owner": "Stefan", "contact": "Denise", "clock": "22:20", "status": "online",
+      "history": "unlocked",
+      "sequence": [
+        {"line": {"speaker": "Stefan", "text": "Was schreibt man nach so einem Abend? Nicht zu viel. Nicht zu wenig. Ehrlich.", "emotion": "tender", "thought": true}},
+        {"compose": {"prompt": "Wie klingt es richtig?", "options": ["Einfach sagen, wie schön es war", "Fragen, ob sie gut angekommen ist", "Beides – kurz und ehrlich"], "options_are_fiction": true, "msg": "chat_2015_07_03_2221_stefan"}},
+        {"wait": 1.2},
+        {"msg": "chat_2015_07_03_2222_denise", "typing": 2.0},
+        {"line": {"speaker": "Stefan", "text": "„Auch sehr schön.“ Mit Smiley. Ich les das jetzt noch ungefähr zwanzigmal.", "emotion": "love", "thought": true}}
+      ],
+      "on_complete": ["set:ch4_messaged", "dialogue:ch4_after_message"]
+    },
+    "ch4_denise": {
+      "owner": "Denise", "contact": "Stefan", "clock": "18:40", "status": "online",
+      "history": "unlocked",
+      "sequence": [
+        {"msg": "note_2015_07_04_07_days", "delay": 0.4},
+        {"line": {"speaker": "Denise", "text": "Ich scroll schon wieder hoch. Ganz nach oben. Zu „Gut Schede“.", "emotion": "shy", "thought": true}}
+      ],
+      "on_complete": ["set:ch4_chat_read"]
+    },
+    "ch5_stefan_ask": {
+      "owner": "Stefan", "contact": "Denise", "clock": "12:53", "status": "online",
+      "history": "unlocked",
+      "banner": "Frage formulieren",
+      "sequence": [
+        {"line": {"speaker": "Stefan", "text": "Die Trainerin will wissen, wen ich zur Hundeschule mitbringe. Eigentlich eine ganz einfache Frage.", "emotion": "nervous", "thought": true}},
+        {"line": {"speaker": "Stefan", "text": "Eigentlich.", "emotion": "nervous", "thought": true}},
+        {"compose": {"prompt": "Frage formulieren:", "options": ["Locker über die Hundeschule fragen", "Mit einem Witz anfangen und dann ernst werden", "Einfach ehrlich fragen, wie ich sie vorstellen soll"], "options_are_fiction": true, "msg": "chat_2015_07_08_1254_stefan", "effects": ["set:stefan_question_sent"]}},
+        {"time_overlay": "12:54"},
+        {"line": {"speaker": "Stefan", "text": "Gesendet. Okay. Okay okay okay.", "emotion": "nervous", "thought": true}}
+      ],
+      "on_complete": ["dialogue:ch5_after_send", "call:ch5_to_denise"]
+    },
+    "ch5_denise": {
+      "owner": "Denise", "contact": "Stefan", "clock": "12:54", "status": "online",
+      "history": "unlocked",
+      "sequence": [
+        {"msg": "chat_2015_07_08_1254_stefan", "typing": 0.6},
+        {"wait": 0.8},
+        {"line": {"speaker": "Denise", "text": "„Als eine Freundin? Oder als meine Freundin?“", "emotion": "surprised", "thought": true}},
+        {"line": {"speaker": "Denise", "text": "Mit dem rot werdenden Smiley. Er ist genauso aufgeregt wie ich.", "emotion": "love", "thought": true}},
+        {"compose": {"prompt": "Antworten:", "options": ["Ihn nicht lange zappeln lassen", "Ganz klar und herzlich antworten", "Grinsen – und dann ehrlich sein"], "options_are_fiction": true, "msg": "chat_2015_07_08_1256_denise", "effects": ["set:relationship_confirmed"]}},
+        {"time_overlay": "12:56"}
+      ],
+      "on_complete": ["call:ch5_denise_after"]
+    },
+    "ch5_stefan_answer": {
+      "owner": "Stefan", "contact": "Denise", "clock": "12:56", "status": "online",
+      "history": "unlocked",
+      "sequence": [
+        {"msg": "chat_2015_07_08_1256_denise", "typing": 0.3},
+        {"wait": 1.6},
+        {"line": {"speaker": "Stefan", "text": "...", "emotion": "surprised", "thought": true}},
+        {"line": {"speaker": "Stefan", "text": "Meine Freundin.", "emotion": "love", "thought": true}},
+        {"compose": {"prompt": "Antworten:", "options": ["Jetzt pocht mein Herz 😃"], "options_are_fiction": false, "msg": "chat_2015_07_08_1256_stefan"}},
+        {"msg": "chat_2015_07_08_denise_meine_auch", "typing": 1.2},
+        {"compose": {"prompt": "Und noch ein Geständnis:", "options": ["Eigentlich wollte ich das nicht per Whatsapp schreiben/fragen, aber ich konnte es gerade nicht mehr aushalten 😂"], "options_are_fiction": false, "msg": "chat_2015_07_08_1257_stefan"}}
+      ],
+      "on_complete": ["set:ch5_complete"]
+    },
+    "epilogue": {
+      "owner": "Stefan", "contact": "Denise", "clock": "12:57", "status": "online",
+      "history": "unlocked", "sequence": [],
+      "banner": "Der ganze Verlauf – vom 2. bis zum 8. Juli 2015.",
+      "on_complete": ["set:epi_chat_read"]
+    }
+  }
+}

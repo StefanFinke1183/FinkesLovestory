@@ -1,0 +1,29 @@
+{
+  "_doc": "Drei Hinweisstufen pro Ziel: 1 = sanfter Stups, 2 = konkreter Ort, 3 = Lösung. auto_solve_after: nach so vielen Hinweisen werden auto_effects ausgeführt.",
+  "hints": {
+    "prolog_read": {"tiers": ["Hat da nicht gerade etwas vibriert?", "Das Handy liegt auf dem Couchtisch.", "Klicke auf das Handy und markiere in Denises Nachricht die drei Hinweise: Wald, Parkplatz, rotes Steinhaus."]},
+    "prolog_map": {"tiers": ["Die Hinweise ergeben einen Ort.", "Auf der Karte passen nur bei einem Punkt Wald, Parkplatz und rotes Steinhaus zusammen.", "Wähle den Punkt, der direkt am Wald liegt und neben dem roten Haus einen kleinen Parkplatz hat."]},
+    "prolog_window": {"tiers": ["Zeit zum Durchatmen.", "Das Fenster mit Blick auf den Wald.", "Klicke auf das Fenster."]},
+    "ch1_phone": {"tiers": ["Vielleicht hat Denise geantwortet.", "Das Handy liegt auf dem Couchtisch.", "Klicke auf das Handy und lies den Chat."]},
+    "ch1_pack": {"tiers": ["Bei der Hitze braucht ihr etwas zu trinken – und Smoky eine Leine.", "Wasser: Küche. Leine: Garderobe im Flur. Autoschlüssel: in der Jacke.", "Nimm die Trinkflasche in der Küche, die Leine an der Garderobe und zieh die Jacke an (darin steckt der Schlüssel)."]},
+    "ch1_map": {"tiers": ["Welcher Parkplatz war nochmal gemeint?", "Der Laptop auf dem Schreibtisch zeigt eine Karte.", "Klicke auf den Laptop und wähle den kleinen Parkplatz an der scharfen Kurve beim roten Backsteinhaus."]},
+    "ch1_leave": {"tiers": ["Alles dabei. Jetzt fehlt nur noch der Weg nach draußen.", "Die Wohnungstür ist im Flur.", "Klicke auf die Wohnungstür."]},
+    "drive_enjoy": {"tiers": ["Lehn dich zurück – die Fahrt endet von selbst.", "Kornfeld, Fluss und Kirchturm lassen sich anklicken.", "Du musst nichts tun. Am Ende der Straße wartet der Parkplatz."]},
+    "ch2_greet": {"tiers": ["Da drüben wartet jemand.", "Denise steht neben dem roten Kleinwagen.", "Klicke auf Denise."]},
+    "ch2_smoky": {"tiers": ["Jemand fiept im Auto.", "Smoky sitzt noch hinten im grünen Corsa.", "Klicke auf das Heck des Corsa (du hast die Leine im Inventar)."]},
+    "ch2_dogs": {"tiers": ["Hunde mögen es beim ersten Treffen entspannt.", "Rede mit Denise darüber, wie ihr die beiden zusammenbringt.", "Wähle im Gespräch mit Denise erst „Abstand halten“ und dann „ruhig miteinander reden“."]},
+    "ch2_trail": {"tiers": ["Der Wald ruft.", "Der Weg beginnt beim Holzschild am Rand des Parkplatzes.", "Klicke auf den Waldweg hinter dem Schild."]},
+    "ch3_fork": {"tiers": ["Der Weg teilt sich.", "An der Gabelung steht eine alte Holztafel.", "Klicke auf die Holztafel und wähle einen Weg – beide führen weiter, der Rundweg hat eine Bank mit Bonus-Gespräch."]},
+    "ch3_talk": {"tiers": ["Ihr kennt euch bisher nur aus dem Chat.", "Sprich unterwegs mit Denise.", "Klicke zweimal auf Denise und wähle zwei Gesprächsthemen."]},
+    "ch3_clearing": {"tiers": ["Vorne wird es hell.", "Der Weg zur Lichtung liegt dort, wo beide Wege zusammenkommen.", "Klicke auf den Weg zur Lichtung."]},
+    "ch3_tangle": {"tiers": ["Ruhig bleiben hilft. Dem Hund und dir.", "Erst stehen bleiben, nicht ziehen.", "Klicke auf den Baumstumpf: erst „Stehen bleiben“, dann „Schlaufe über den Stumpf heben“."]},
+    "ch3_view": {"tiers": ["Der Abend ist noch nicht vorbei.", "Hinter der Lichtung liegt der Aussichtspunkt.", "Klicke auf das Geländer am Aussichtspunkt."]},
+    "ch4_msg": {"tiers": ["Was macht man nach so einem Abend?", "Das Handy liegt auf dem Couchtisch.", "Klicke auf das Handy und schreib Denise."]},
+    "ch4_lamp": {"tiers": ["Zeit, schlafen zu gehen. Theoretisch.", "Die Stehlampe neben dem Sofa brennt noch.", "Klicke auf die Stehlampe."]},
+    "ch4_items": {"tiers": ["Drei Dinge erinnern an die letzten Tage.", "Racker auf seiner Decke, die Pinnwand mit der Wanderkarte, das Handy auf dem Karton.", "Klicke nacheinander auf Racker, die Pinnwand und das Handy."]},
+    "ch4_album": {"tiers": ["Jede Erinnerung passt zu einer Seite.", "Leckerli → Gemeinsame Interessen, Karte → Erstes Wiedersehen, Chat → Vertrautheit.", "Ordne im Album zu: Leckerli zu „Gemeinsame Interessen“, Karte zu „Erstes Wiedersehen“, Chatsymbol zu „Vertrautheit“."], "auto_solve_after": 3, "auto_effects": ["album_solve"]},
+    "ch5_ask": {"tiers": ["Die Frage brennt dir auf der Seele.", "Das Handy liegt neben dir.", "Klicke auf das Handy und wähle eine Formulierung – gesendet wird immer die Originalnachricht."]},
+    "ch5_phone": {"tiers": ["Da vibriert etwas.", "Das Handy liegt auf dem Karton.", "Klicke auf das Handy."]},
+    "epi_bench": {"tiers": ["Ein letzter Moment im Abendlicht.", "Am Aussichtspunkt steht eine Bank.", "Klicke auf die Bank."]}
+  }
+}

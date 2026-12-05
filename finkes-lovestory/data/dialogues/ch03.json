@@ -1,0 +1,124 @@
+{
+  "chapter": "ch03",
+  "_doc": "Dramaturgische Fiktion. Gesprächsthemen laut Story-Dokument: Hunde, Musik, Lesen, Lieblingsfilme; Bonus: lieber grün als Großstadt. Kein Händchenhalten, kein Kuss.",
+  "dialogues": {
+    "ch3_intro": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Erzähler", "text": "Der Weg führt unter hohe Buchen. Es riecht nach warmem Holz und Farn.", "next": "b"},
+        "b": {"speaker": "Denise", "text": "Hier ist es sofort fünf Grad kühler. Deshalb gehe ich im Sommer so gern abends.", "emotion": "happy", "next": "c"},
+        "c": {"speaker": "Stefan", "text": "Smoky sieht das genauso. Der hat schon drei Stöcke gefunden und zwei davon bereut.", "emotion": "amused", "next": "d"},
+        "d": {"speaker": "Denise", "text": "Da vorne teilt sich der Weg. An der alten Holztafel.", "emotion": "smile"}
+      }
+    },
+    "ch3_fork": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Eine alte Holztafel. Zwei Wege: ein Rundweg am Hang und ein kurzer Weg zur Lichtung.", "emotion": "thinking", "effects": ["call:sign_look"], "next": "q"},
+        "q": {"speaker": "Stefan", "text": "Welchen nehmen wir?", "emotion": "thinking", "thought": true, "choices": [
+          {"text": "Den ruhigen Rundweg am Hang nehmen (länger)", "effects": ["set:ch3_path_long", "set:ch3_path_chosen", "call:path_chosen"], "next": "long"},
+          {"text": "Den kurzen Weg zur Lichtung nehmen", "effects": ["set:ch3_path_short", "set:ch3_path_chosen", "call:path_chosen"], "next": "short"},
+          {"text": "Erst aufs Handy schauen", "once": true, "effects": ["phone:archive"], "next": "phone"},
+          {"text": "Denise fragen, welchen Weg sie kennt", "once": true, "next": "ask"}
+        ]},
+        "phone": {"speaker": "Stefan", "text": "Sie hat geschrieben, dass sie hier oft spazieren geht. Sie kennt die Wege also besser als jede Tafel.", "emotion": "smile", "thought": true, "next": "q"},
+        "ask": {"speaker": "Denise", "text": "Der Rundweg am Hang ist ruhiger. Kaum Leute, eine Bank auf halber Strecke. Beide Wege treffen sich später an der Lichtung.", "emotion": "smile", "next": "q"},
+        "long": {"speaker": "Denise", "text": "Gute Wahl. Dann zeig ich dir meine Lieblingsbank.", "emotion": "happy"},
+        "short": {"speaker": "Denise", "text": "Auch schön. Dann haben wir mehr Zeit an der Lichtung.", "emotion": "smile"}
+      }
+    },
+    "ch3_topics": {
+      "start": "b",
+      "nodes": {
+        "b": {"branch": [{"if": ["count:talk_topics>=1"], "next": "q2"}], "next": "q1"},
+        "q1": {"speaker": "Denise", "text": "Und, worüber reden zwei Menschen, die sich bisher nur geschrieben haben?", "emotion": "amused", "next": "c"},
+        "q2": {"speaker": "Erzähler", "text": "Ihr geht nebeneinander her. Worüber redet ihr als Nächstes?", "next": "c"},
+        "c": {"choices": [
+          {"text": "Über die Hunde", "once": true, "next": "h1"},
+          {"text": "Über Musik", "once": true, "next": "m1"},
+          {"text": "Übers Lesen", "once": true, "next": "l1"},
+          {"text": "Über Lieblingsfilme", "once": true, "next": "f1"},
+          {"text": "Einfach ein Stück schweigend nebeneinander gehen", "next": "s1"}
+        ]},
+        "h1": {"speaker": "Denise", "text": "Smoky wirkt, als hätte er dich ziemlich gut erzogen.", "emotion": "amused", "next": "h2"},
+        "h2": {"speaker": "Stefan", "text": "Ganz ehrlich? Seit der Hundeschule weiß ich, wer hier wen trainiert.", "emotion": "laugh", "gesture": "shrug", "next": "h3"},
+        "h3": {"speaker": "Denise", "text": "Bei mir und Racker ist das genauso. Er tut nur so, als würde er mir zuhören.", "emotion": "laugh", "gesture": "laugh", "effects": ["inc:talk_topics"], "next": "after"},
+        "m1": {"speaker": "Stefan", "text": "Was hörst du so?", "emotion": "smile", "next": "m2"},
+        "m2": {"speaker": "Denise", "text": "Kommt auf die Stimmung an. Beim Streichen alles, was laut genug ist.", "emotion": "amused", "next": "m3"},
+        "m3": {"speaker": "Stefan", "text": "Dann wäre ich beim Renovieren das perfekte Radio. Ich singe furchtbar – aber mit Hingabe.", "emotion": "laugh", "next": "m4"},
+        "m4": {"speaker": "Denise", "text": "Das will ich irgendwann hören.", "emotion": "shy", "effects": ["inc:talk_topics"], "next": "after"},
+        "l1": {"speaker": "Denise", "text": "Liest du eigentlich viel?", "emotion": "thinking", "next": "l2"},
+        "l2": {"speaker": "Stefan", "text": "Abends, wenn Smoky mich lässt. Er findet Bücher völlig überbewertet.", "emotion": "smile", "next": "l3"},
+        "l3": {"speaker": "Denise", "text": "Racker legt sich immer genau auf die Seite, die ich gerade lesen will.", "emotion": "laugh", "effects": ["inc:talk_topics"], "next": "after"},
+        "f1": {"speaker": "Stefan", "text": "Lieblingsfilm? Schnell, ohne nachzudenken.", "emotion": "amused", "next": "f2"},
+        "f2": {"speaker": "Denise", "text": "Unfair! Irgendwas, bei dem man gleichzeitig lachen und ein bisschen weinen kann.", "emotion": "laugh", "next": "f3"},
+        "f3": {"speaker": "Stefan", "text": "Also eigentlich so ein Abend wie heute. Nur mit Popcorn.", "emotion": "shy", "next": "f4"},
+        "f4": {"speaker": "Denise", "text": "Frag mich das nach dem Spaziergang noch mal.", "emotion": "shy", "effects": ["inc:talk_topics"], "next": "after"},
+        "s1": {"speaker": "Erzähler", "text": "Eine Weile hört man nur Schritte, Hundepfoten und einen Specht. Es ist kein unangenehmes Schweigen.", "next": "s2"},
+        "s2": {"speaker": "Stefan", "text": "Mit ihr kann man sogar gut schweigen. Das ist ... selten.", "emotion": "tender", "thought": true},
+        "after": {"branch": [{"if": ["count:talk_topics>=2", "!ch3_talk_hint"], "next": "hint"}]},
+        "hint": {"speaker": "Stefan", "text": "Wir reden, als würden wir uns schon ewig kennen. Und die Lichtung ist gleich da vorne.", "emotion": "happy", "thought": true, "effects": ["set:ch3_talk_hint"]}
+      }
+    },
+    "ch3_bench": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Hier. Meine Bank. Man hört nur den Wald.", "emotion": "smile", "effects": ["call:bench_sit"], "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Ich mag das. Lieber grün als Großstadt.", "emotion": "tender", "next": "c"},
+        "c": {"speaker": "Denise", "text": "Ehrlich? Ich auch. Mitten in einer großen Stadt wohnen – das könnte ich nicht.", "emotion": "happy", "next": "d"},
+        "d": {"speaker": "Stefan", "text": "Dann haben wir schon zwei Gemeinsamkeiten. Hunde. Und Bäume.", "emotion": "amused", "next": "e"},
+        "e": {"speaker": "Denise", "text": "Das ist doch schon mal eine solide Grundlage.", "emotion": "laugh", "gesture": "laugh", "effects": ["set:ch3_bonus_green", "inc:talk_topics", "journal:ch3_gruen", "call:bench_stand"]}
+      }
+    },
+    "ch3_clearing_closed": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Nicht so schnell. Wir haben doch Zeit. Lass uns unterwegs noch ein bisschen reden.", "emotion": "smile", "thought": true, "next": "b"},
+        "b": {"speaker": "Hinweis", "text": "Sprich mit Denise über ein paar Themen (mindestens zwei), bevor ihr zur Lichtung geht."}
+      }
+    },
+    "ch3_tangle_intro": {
+      "start": "a",
+      "nodes": {
+        "a": {"conditions": ["ch3_tangle_smoky"], "speaker": "Stefan", "text": "Smoky! Einmal um den Baumstumpf ... und dann gleich noch mal. Mit der ganzen Schleppleine.", "emotion": "surprised", "next": "c", "else": "b"},
+        "b": {"speaker": "Denise", "text": "{dog}! Einmal um den Baumstumpf und dann gleich noch mal. Mit der ganzen Schleppleine.", "emotion": "surprised", "next": "c"},
+        "c": {"speaker": "Erzähler", "text": "Der Hund sitzt zufrieden am Stumpf. Die Leine eher nicht.", "next": "d"},
+        "d": {"speaker": "Hinweis", "text": "Klicke auf den Baumstumpf, um die Leine zu entwirren."}
+      }
+    },
+    "ch3_tangle": {
+      "start": "q",
+      "nodes": {
+        "q": {"speaker": "Erzähler", "text": "Die Schleppleine liegt in einer engen Schlaufe um den Baumstumpf.", "choices": [
+          {"text": "Stehen bleiben und die Leine locker lassen", "conditions": ["!ch3_tangle_stop"], "effects": ["set:ch3_tangle_stop", "call:tangle_stop"], "next": "s"},
+          {"text": "Die Schlaufe vorsichtig über den Stumpf heben", "conditions": ["ch3_tangle_stop"], "effects": ["call:tangle_solve", "set:ch3_tangle_solved"], "next": "solved"},
+          {"text": "Kräftig an der Leine ziehen", "next": "pull"}
+        ]},
+        "s": {"speaker": "Denise", "text": "Genau. Wenn keiner zieht, wird die Schlaufe von ganz allein locker.", "emotion": "smile", "next": "q"},
+        "pull": {"speaker": "Stefan", "text": "Lieber nicht. Dann zieht sich die Schlaufe nur fester – und das wäre für den Hund unangenehm. Erst mal stehen bleiben.", "emotion": "thinking", "next": "q"},
+        "solved": {"speaker": "Denise", "text": "Frei! Und keinem ist was passiert.", "emotion": "happy", "next": "solved2"},
+        "solved2": {"speaker": "Stefan", "text": "Außer meinem Stolz. Ich stand die ganze Zeit auf der falschen Seite vom Stumpf.", "emotion": "laugh", "gesture": "scratch_head", "next": "solved3"},
+        "solved3": {"speaker": "Denise", "text": "Und ich hab dir dabei zugeguckt, statt zu helfen. Wir sind ein super Team.", "emotion": "laugh", "gesture": "laugh", "next": "solved4"},
+        "solved4": {"speaker": "Stefan", "text": "Der Aussichtspunkt ist gleich da vorne. Den haben wir uns jetzt verdient.", "emotion": "happy"}
+      }
+    },
+    "ch3_view": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Hier oben ist es am schönsten, wenn die Sonne so tief steht.", "emotion": "tender", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Man sieht das ganze Tal.", "emotion": "tender", "next": "c"},
+        "c": {"speaker": "Stefan", "text": "Ich will nicht, dass dieser Abend aufhört.", "emotion": "love", "thought": true, "next": "d"},
+        "d": {"speaker": "Denise", "text": "Er hört richtig zu. Das ist selten.", "emotion": "shy", "thought": true}
+      }
+    },
+    "ch3_view_end": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Danke für den Spaziergang.", "emotion": "shy", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Danke, dass wir dasselbe rote Haus gemeint haben.", "emotion": "smile", "next": "c"},
+        "c": {"speaker": "Denise", "text": "Wollen wir langsam zurück? Die Hunde sind platt.", "emotion": "laugh", "next": "d"},
+        "d": {"speaker": "Stefan", "text": "Gern. Aber ganz langsam.", "emotion": "tender", "effects": ["journal:ch3_aussicht"]}
+      }
+    }
+  }
+}

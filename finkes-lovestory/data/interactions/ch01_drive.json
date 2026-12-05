@@ -1,0 +1,23 @@
+{
+  "scene": "ch01_drive",
+  "hotspots": {
+    "field": {
+      "label": "Kornfeld", "walk": false,
+      "look": "Ein Kornfeld im Abendlicht. Golden, wie im Kitschfilm. Nur echt.",
+      "use": [{"once": true, "do": ["call:look_inside", {"speaker": "Stefan", "text": "Goldenes Licht über dem Feld. Wenn das ein Zeichen ist, dann ein gutes.", "emotion": "tender", "thought": true}, "inc:drive_sights", "call:back_outside"]},
+        {"do": [{"speaker": "Stefan", "text": "Immer noch golden.", "emotion": "smile", "thought": true}]}]
+    },
+    "river": {
+      "label": "Fluss", "walk": false,
+      "look": "Der Fluss glitzert unter der Brücke.",
+      "use": [{"once": true, "do": ["call:look_inside", {"speaker": "Stefan", "text": "Was sage ich zuerst? „Hallo“ wäre ein Anfang. Ein solider Anfang.", "emotion": "nervous", "thought": true}, {"speaker": "Smoky", "text": "*fiept zustimmend*"}, "inc:drive_sights", "call:back_outside"]},
+        {"do": [{"speaker": "Stefan", "text": "Schön hier. Konzentrier dich aufs Fahren.", "emotion": "smile", "thought": true}]}]
+    },
+    "tower": {
+      "label": "Kirchturm", "walk": false,
+      "look": "Ein Kirchturm über einem kleinen Dorf. Gleich acht.",
+      "use": [{"once": true, "do": ["call:look_inside", {"speaker": "Stefan", "text": "Bloß nicht zu spät kommen. Aber auch nicht zu früh. Genau pünktlich. Wie ein entspannter Mensch.", "emotion": "amused", "thought": true}, "inc:drive_sights", "call:back_outside"]},
+        {"do": [{"speaker": "Stefan", "text": "Tick, tack.", "emotion": "nervous", "thought": true}]}]
+    }
+  }
+}

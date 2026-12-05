@@ -1,0 +1,70 @@
+{
+  "chapter": "ch02",
+  "_doc": "Alle Zeilen sind dramaturgische Fiktion. Die vier Begrüßungszeilen stammen aus dem Dialogbeispiel [FIKTION] in Story_Kennenlern_Adventure.md (Kapitel II).",
+  "dialogues": {
+    "ch2_intro": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Kleiner Parkplatz. Scharfe Kurve. Rotes Backsteinhaus. Passt alles.", "emotion": "nervous", "thought": true, "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Und da drüben steht ein roter Kleinwagen. Sie ist schon da.", "emotion": "surprised", "thought": true, "next": "c"},
+        "c": {"speaker": "Smoky", "text": "*fiept im Auto. Er riecht den Wald. Und einen fremden Hund.*", "next": "d"},
+        "d": {"speaker": "Stefan", "text": "Kurz Bescheid geben. Ganz entspannt.", "emotion": "shy", "thought": true}
+      }
+    },
+    "ch2_after_arrival": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Sie winkt. Okay. Hingehen. Sonnenbrille ... ab. Gleich.", "emotion": "nervous", "thought": true}
+      }
+    },
+    "ch2_greeting": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Da bist du ja. Ich hatte schon Sorge, wir meinen zwei verschiedene rote Häuser.", "emotion": "happy", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Ich habe vorsichtshalber nach jeder scharfen Kurve geschaut.", "emotion": "shy", "gesture": "scratch_head", "next": "c"},
+        "c": {"speaker": "Denise", "text": "Dann sind wir ja jetzt schon zu zweit mit demselben Orientierungssinn.", "emotion": "laugh", "gesture": "laugh", "next": "d"},
+        "d": {"speaker": "Stefan", "text": "Und mindestens einer von uns hat Leckerlis dabei.", "emotion": "amused", "next": "e"},
+        "e": {"speaker": "Erzähler", "text": "Wie begrüßt ihr euch? (Spielerische Inszenierung – nicht aus dem Chat belegt.)", "choices": [
+          {"text": "Freundlich winken und lächeln", "effects": ["call:greet_wave"], "next": "w"},
+          {"text": "Eine kurze, vorsichtige Begrüßungsumarmung (Inszenierung)", "effects": ["call:greet_hug", "set:ch2_hug"], "next": "h"}
+        ]},
+        "w": {"speaker": "Denise", "text": "Hallo, Stefan.", "emotion": "smile", "next": "end"},
+        "h": {"speaker": "Denise", "text": "Hallo, du.", "emotion": "shy", "next": "end"},
+        "end": {"speaker": "Denise", "text": "Und das hier ist {dog}. Wo hast du deinen versteckt?", "emotion": "smile", "effects": ["gesture:@dog|tilt"], "next": "end2"},
+        "end2": {"speaker": "Stefan", "text": "Smoky sitzt noch im Auto. Ich hole ihn – mit Leine, versprochen.", "emotion": "smile"}
+      }
+    },
+    "ch2_no_smoky": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Holst du Smoky? {dog} ist schon ganz neugierig.", "emotion": "smile", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Bin gleich wieder da. Kofferraum, Leine, Hund.", "emotion": "smile"}
+      }
+    },
+    "ch2_dogs": {
+      "start": "q",
+      "nodes": {
+        "q": {"speaker": "Denise", "text": "Und? Wie machen wir das mit den beiden?", "emotion": "thinking", "choices": [
+          {"text": "Erst etwas Abstand halten – Leinen locker", "conditions": ["!ch2_dogs_distance"], "effects": ["set:ch2_dogs_distance", "call:dogs_distance"], "next": "after_d"},
+          {"text": "Erst einmal ruhig miteinander reden", "conditions": ["!ch2_dogs_calm"], "effects": ["set:ch2_dogs_calm", "call:dogs_calm"], "next": "after_c"},
+          {"text": "Die beiden direkt aufeinander zulaufen lassen", "effects": ["call:dogs_rush"], "next": "after_r"}
+        ]},
+        "after_d": {"speaker": "Stefan", "text": "Ein paar Meter Abstand, lockere Leinen. Dann können sie sich erst mal aus der Ferne angucken.", "emotion": "thinking", "next": "after_d2"},
+        "after_d2": {"speaker": "Denise", "text": "Genau so mache ich das auch. {dog} mag es, wenn man ihm Zeit lässt.", "emotion": "smile", "next": "check"},
+        "after_c": {"speaker": "Denise", "text": "Wie war die Fahrt? Bei der Hitze war ich froh, dass es endlich Abend wird.", "emotion": "smile", "next": "after_c2"},
+        "after_c2": {"speaker": "Stefan", "text": "Smoky hat die ganze Fahrt aus dem Fenster geguckt. Und ich auf jede Kurve.", "emotion": "amused", "next": "after_c3"},
+        "after_c3": {"speaker": "Erzähler", "text": "Eure ruhigen Stimmen wirken. Die Hunde atmen durch.", "next": "check"},
+        "after_r": {"speaker": "Smoky", "text": "*macht einen großen Satz nach vorn – die Leine strafft sich*", "bark": true, "next": "after_r2"},
+        "after_r2": {"speaker": "Stefan", "text": "Langsam, Smoky. Wir fangen lieber mit ein bisschen Ruhe an.", "emotion": "smile", "next": "after_r3"},
+        "after_r3": {"speaker": "Denise", "text": "Gute Idee. Beim ersten Treffen sind die beiden eh aufgeregter als wir. Fast.", "emotion": "laugh", "next": "q"},
+        "check": {"branch": [
+          {"if": ["ch2_dogs_distance", "ch2_dogs_calm"], "next": "ok"}
+        ], "next": "q"},
+        "ok": {"speaker": "Erzähler", "text": "Nach einer Weile gehen die beiden Hunde mit lockerer Leine aufeinander zu.", "effects": ["call:dogs_meet", "set:ch2_dogs_ok"], "next": "ok2"},
+        "ok2": {"speaker": "Denise", "text": "Schau mal. Ich glaube, die zwei mögen sich.", "emotion": "happy", "next": "ok3"},
+        "ok3": {"speaker": "Stefan", "text": "Dann ... gehen wir los? Der Weg fängt da vorne beim Schild an.", "emotion": "happy", "next": "ok4"},
+        "ok4": {"speaker": "Denise", "text": "Gern. Ich kenne hier ein paar schöne Runden.", "emotion": "smile", "effects": ["journal:ch2_hunde"]}
+      }
+    }
+  }
+}

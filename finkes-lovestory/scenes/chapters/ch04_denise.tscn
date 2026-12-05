@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapters/renovation_scene.gd" id="1_s"]
+
+[node name="Ch04Denise" type="Node3D"]
+script = ExtResource("1_s")
+default_scene_id = "ch04_denise"

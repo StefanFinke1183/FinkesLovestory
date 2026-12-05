@@ -1,0 +1,18 @@
+{
+  "_doc": "Referenzliste für den automatischen Test: exakter Wortlaut der Originalnachrichten laut Story_Kennenlern_Adventure.md (§5). Darf nur geändert werden, wenn sich die Quelle ändert.",
+  "quotes": {
+    "chat_2015_07_02_1652_stefan": {"speaker": "Stefan", "time": "16:52", "text": "Kennst du Gut Schede, da der Wald zwischen Wetter und Herdecke?"},
+    "chat_2015_07_02_1706_denise": {"speaker": "Denise", "time": "17:06", "text": "Ja da gehe ich oft von herdecke aus spazieren"},
+    "chat_2015_07_03_1053_stefan": {"speaker": "Stefan", "time": "10:53", "text": "Oder vielleicht heute Abend 😊"},
+    "chat_2015_07_03_denise_abend": {"speaker": "Denise", "time": "", "text": "Wie sieht es denn bei dir heute Abend aus?"},
+    "chat_2015_07_03_1056_denise": {"speaker": "Denise", "time": "10:56", "text": "Können wir ja ganz spontan verabreden ab wann du kannst!"},
+    "chat_2015_07_03_1952_stefan": {"speaker": "Stefan", "time": "19:52", "text": "Sind da 😊"},
+    "chat_2015_07_03_2221_stefan": {"speaker": "Stefan", "time": "22:21", "text": "So, bin zuhause. Ich hoffe, du bist auch gut angekommen. War wirklich schön 😊"},
+    "chat_2015_07_03_2222_denise": {"speaker": "Denise", "time": "22:22", "text": "Ich fand es auch sehr schön ☺"},
+    "chat_2015_07_08_1254_stefan": {"speaker": "Stefan", "time": "12:54", "text": "Ok, und noch eine letzte Frage 😂😂 wenn ich der Trainerin schreibe, ob du kommen kannst, wie stelle ich dich vor? Als eine Freundin? Oder als meine Freundin? 😳"},
+    "chat_2015_07_08_1256_denise": {"speaker": "Denise", "time": "12:56", "text": "Du darfst gerne meine Freundin sagen 😊"},
+    "chat_2015_07_08_1256_stefan": {"speaker": "Stefan", "time": "12:56", "text": "Jetzt pocht mein Herz 😃"},
+    "chat_2015_07_08_denise_meine_auch": {"speaker": "Denise", "time": "", "text": "Meine auch😊😂"},
+    "chat_2015_07_08_1257_stefan": {"speaker": "Stefan", "time": "12:57", "text": "Eigentlich wollte ich das nicht per Whatsapp schreiben/fragen, aber ich konnte es gerade nicht mehr aushalten 😂"}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "items": {
+    "water_bottle": {"name": "Trinkflasche", "desc": "Kaltes Wasser – für zwei Menschen und mindestens einen Hund.", "look": "Bei der Hitze das Wichtigste überhaupt."},
+    "leash": {"name": "Leine", "desc": "Smokys rote Führleine.", "look": "Rot, robust, ein bisschen angeknabbert. Smokys Lieblingsleine."},
+    "long_leash": {"name": "Schleppleine", "desc": "Zehn Meter Freiheit mit eingebautem Verhedder-Risiko.", "look": "Zehn Meter. Was soll da schon passieren."},
+    "sunglasses": {"name": "Sonnenbrille", "desc": "Für die Abendsonne auf der Fahrt.", "look": "Cool aussehen ist ein Nebeneffekt. Ehrlich."},
+    "car_key": {"name": "Autoschlüssel", "desc": "Schlüssel für den alten grünen Corsa.", "look": "Der Corsa ist alt, aber treu. Wie Smoky."},
+    "treats": {"name": "Leckerlis", "desc": "Eine Tüte Hundeleckerlis. Diplomatie für Vierbeiner.", "look": "Mindestens einer von uns sollte Leckerlis dabeihaben."},
+    "memory_treat": {"name": "Hundeleckerli (Erinnerung)", "desc": "Erinnerungsstück: gemeinsame Interessen.", "look": "Hunde waren das allererste Thema. Und sind es immer noch."},
+    "memory_map": {"name": "Waldkarte (Erinnerung)", "desc": "Erinnerungsstück: der gemeinsame Weg.", "look": "Mit Kuli eingezeichnet: der Rundweg. Und ein kleines Kreuz am Aussichtspunkt."},
+    "memory_chat": {"name": "Chatsymbol (Erinnerung)", "desc": "Erinnerungsstück: Vertrautheit.", "look": "Eine kleine Sprechblase – für all die Nachrichten der letzten Tage."}
+  }
+}

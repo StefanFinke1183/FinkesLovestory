@@ -1,0 +1,14 @@
+{
+  "chapter": "ch01",
+  "_doc": "Autofahrt-Montage – innerer Monolog, dramaturgische Fiktion.",
+  "dialogues": {
+    "drive_intro": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Fenster runter, Musik leise. Smoky hält die Nase in den Fahrtwind.", "emotion": "smile", "thought": true, "next": "b"},
+        "b": {"speaker": "Smoky", "text": "*Ohren flattern. Bestes Gefühl der Welt.*", "next": "c"},
+        "c": {"speaker": "Hinweis", "text": "Klicke unterwegs auf Dinge am Straßenrand – oder genieße einfach die Fahrt."}
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "chapter": "prologue",
+  "_doc": "Alle Zeilen dieses Kapitels sind dramaturgische Fiktion (is_historical_quote=false), außer wo ausdrücklich markiert.",
+  "dialogues": {
+    "prolog_intro": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Donnerstag, später Nachmittag. Draußen flimmert die Hitze über den Dächern.", "emotion": "neutral", "thought": true, "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Und ich schaue alle zwei Minuten aufs Handy. Ganz entspannt. Total entspannt.", "emotion": "nervous", "thought": true, "next": "c"},
+        "c": {"speaker": "Smoky", "text": "*schnarcht demonstrativ im Körbchen*", "next": "d"},
+        "d": {"speaker": "Stefan", "text": "Danke, Smoky. Sehr hilfreich.", "emotion": "amused", "look_at": "Smoky", "next": "e"},
+        "e": {"speaker": "Stefan", "text": "Vielleicht sollte ich einfach noch mal lesen, was Denise geschrieben hat. Das Handy liegt auf dem Couchtisch.", "emotion": "smile", "thought": true}
+      }
+    },
+    "prolog_after_map": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Wald. Parkplatz. Rotes Steinhaus. Wenn das kein Treffpunkt ist ...", "emotion": "happy", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Okay. Handy weg. Durchatmen. Vielleicht ein bisschen aus dem Fenster gucken wie ein ganz normaler Mensch.", "emotion": "laugh", "gesture": "scratch_head", "effects": ["journal:prolog_treffpunkt"]}
+      }
+    },
+    "prolog_smoky": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Smoky", "text": "*öffnet ein Auge. Wedelt einmal. Sehr sparsam.*", "next": "menu"},
+        "menu": {"choices": [
+          {"text": "Smoky von Denise erzählen", "next": "tell", "once": true},
+          {"text": "Smoky hinter den Ohren kraulen", "next": "pet"},
+          {"text": "Ihn weiterschlafen lassen", "next": "leave"}
+        ]},
+        "tell": {"speaker": "Stefan", "text": "Sie hat auch einen Hund, weißt du. Und sie geht gern im Wald spazieren. Wir haben quasi nur über Hunde geschrieben.", "emotion": "happy", "look_at": "Smoky", "next": "tell2"},
+        "tell2": {"speaker": "Smoky", "text": "*hebt den Kopf. Das Wort „Hund“ ist gefallen. Das Wort „spazieren“ auch.*", "next": "tell3"},
+        "tell3": {"speaker": "Stefan", "text": "Nein, nicht jetzt. Aber bald. Vielleicht sehr bald.", "emotion": "tender", "effects": ["journal:prolog_hundegespraeche"], "next": "menu"},
+        "pet": {"speaker": "Stefan", "text": "Na, Großer? Du bist der Einzige hier, der nicht nervös ist.", "emotion": "smile", "gesture": "pet", "effects": ["emotion:Smoky|happy"], "next": "menu"},
+        "leave": {"speaker": "Stefan", "text": "Schlaf ruhig. Einer von uns muss ja ausgeruht sein.", "emotion": "amused"}
+      }
+    },
+    "prolog_end": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Draußen der Wald am Horizont. Irgendwo dazwischen liegt Gut Schede.", "emotion": "tender", "camera_cue": "window", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Mal sehen, was morgen passiert.", "emotion": "smile", "thought": true}
+      }
+    }
+  }
+}

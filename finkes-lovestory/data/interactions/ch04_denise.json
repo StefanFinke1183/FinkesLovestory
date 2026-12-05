@@ -1,0 +1,49 @@
+{
+  "scene": "ch04_denise",
+  "hotspots": {
+    "racker": {"label": "Racker", "look": "Racker. Schwarz-weiß, verspielt, und gerade der aufmerksamste Bauleiter der Welt.", "use": [{"do": ["dialogue:ch4_racker"]}]},
+    "phone": {
+      "label": "Handy",
+      "look": "Mein Handy. Drei neue Nachrichten. Rate mal, von wem.",
+      "use": [
+        {"if": ["!ch4_chat_read"], "do": ["phone:ch4_denise", {"speaker": "@player", "text": "So viele Nachrichten in ein paar Tagen. Das kommt ins Album – als kleines Chatsymbol.", "emotion": "happy"}, "add_item:memory_chat"]},
+        {"do": ["phone:archive"]}
+      ]
+    },
+    "pinboard": {
+      "label": "Pinnwand",
+      "look": "Meine Pinnwand. Einkaufsliste, Farbcodes – und eine Wanderkarte.",
+      "use": [
+        {"if": ["!has:memory_map"], "do": ["cam:pinboard", "dialogue:ch4_pinboard", "cam_release"]},
+        {"do": [{"speaker": "@player", "text": "Die Karte ist schon im Album-Stapel.", "emotion": "smile"}]}
+      ]
+    },
+    "album": {
+      "label": "Erinnerungsalbum",
+      "look": "Ein kleines Album. Drei leere Seiten: Gemeinsame Interessen, Erstes Wiedersehen, Vertrautheit.",
+      "use": [
+        {"if": ["ch4_album_done"], "do": ["dialogue:ch4_album_done", "set:ch4_done", "call:ch4_end"]},
+        {"do": ["call:open_album_scene", {"if": ["ch4_album_done"], "effects": ["dialogue:ch4_album_done", "set:ch4_done", "call:ch4_end"]}]}
+      ],
+      "items": {
+        "memory_treat": [{"do": ["call:open_album_scene", {"if": ["ch4_album_done"], "effects": ["dialogue:ch4_album_done", "set:ch4_done", "call:ch4_end"]}]}],
+        "memory_map": [{"do": ["call:open_album_scene", {"if": ["ch4_album_done"], "effects": ["dialogue:ch4_album_done", "set:ch4_done", "call:ch4_end"]}]}],
+        "memory_chat": [{"do": ["call:open_album_scene", {"if": ["ch4_album_done"], "effects": ["dialogue:ch4_album_done", "set:ch4_done", "call:ch4_end"]}]}]
+      }
+    },
+    "wall": {
+      "label": "Halb gestrichene Wand",
+      "look": "Salbeigrün. Zwei Drittel geschafft. Ein Drittel alte Tapete mit Blümchen, die niemand vermissen wird.",
+      "use": [
+        {"if": ["count:paint_strokes>=3"], "do": [{"speaker": "@player", "text": "Genug für heute. Die Wand läuft nicht weg. Ganz im Gegensatz zu meinen Gedanken.", "emotion": "amused"}]},
+        {"do": ["call:paint_stroke", "inc:paint_strokes", {"speaker": "@player", "text": "Noch eine Bahn. Und noch eine. Und ... wieder an Freitag gedacht.", "emotion": "shy"}]}
+      ]
+    },
+    "ladder": {"label": "Leiter", "look": "Die Leiter. Für die Ecke oben links, vor der ich mich drücke.", "use": "Später. Die Ecke kann warten."},
+    "buckets": {"label": "Farbeimer", "look": "„Salbei“ und „Altweiß“. Klingt wie ein Gedicht, ist aber Wandfarbe.", "use": "Noch genug Farbe für mindestens eine Wand. Oder für Racker, wenn er nicht aufpasst."},
+    "radio": {"label": "Radio", "look": "Das alte Radio. Läuft immer, wenn ich streiche.", "use": [{"do": [{"speaker": "@player", "text": "Ein Liebeslied. Natürlich. Ausgerechnet jetzt.", "emotion": "laugh", "gesture": "laugh"}]}]},
+    "window": {"label": "Fenster", "look": "Abendlicht. Staub tanzt im Sonnenstrahl.", "use": "Lüften. Farbgeruch raus, Sommerabend rein."},
+    "roller": {"label": "Farbrolle", "look": "Die Rolle ist noch feucht.", "use": [{"do": ["call:paint_stroke", "inc:paint_strokes"]}]},
+    "door": {"label": "Tür", "look": "Da geht's raus. Aber erst wird hier fertig gemacht.", "use": "Noch nicht. Erst das Album."}
+  }
+}

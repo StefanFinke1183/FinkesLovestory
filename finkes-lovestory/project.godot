@@ -1,0 +1,57 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Alles begann mit einem Spaziergang"
+config/description="Ein 3D-Point-and-Click-Adventure über Stefan, Denise, Smoky und Racker – Sommer 2015."
+config/version="1.0.0"
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Data="*res://scripts/core/data_db.gd"
+GameState="*res://scripts/core/game_state.gd"
+Settings="*res://scripts/core/settings.gd"
+Audio="*res://scripts/core/audio_manager.gd"
+SaveManager="*res://scripts/core/save_manager.gd"
+Story="*res://scripts/core/story.gd"
+SceneFlow="*res://scripts/core/scene_flow.gd"
+UI="*res://scripts/ui/ui_root.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[dotnet]
+
+project/assembly_name="Finkes Lovestory"
+
+[internationalization]
+
+locale/fallback="de"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+textures/default_filters/anisotropic_filtering_level=3
+environment/defaults/default_clear_color=Color(0.08, 0.09, 0.12, 1)
+anti_aliasing/quality/screen_space_aa=1

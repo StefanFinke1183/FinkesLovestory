@@ -1,0 +1,36 @@
+{
+  "_doc": "Kapitel (für Kapitelauswahl) und Szenen (spielbare Orte). preset = Vorzustand bei direkter Kapitelwahl.",
+  "chapters": [
+    {"id": "prologue", "title": "Prolog: Eine Nachricht", "date": "2. Juli 2015", "first_scene": "prologue", "preset": {}},
+    {"id": "ch01", "title": "I: Ein heißer Sommertag", "date": "3. Juli 2015", "first_scene": "ch01_home",
+      "preset": {"flags": ["prolog_clues_found", "prolog_map_done"], "chat": ["chat_2015_07_02_1652_stefan", "chat_2015_07_02_1706_denise", "note_2015_07_02_topics"]}},
+    {"id": "ch02", "title": "II: Das rote Backsteinhaus", "date": "3. Juli 2015, ca. 20 Uhr", "first_scene": "ch02_parking",
+      "preset": {"flags": ["prolog_map_done", "ch1_date_set", "ch1_meeting_point", "ch1_jacket"], "items": ["water_bottle", "leash", "sunglasses", "car_key", "treats"],
+        "chat": ["chat_2015_07_02_1652_stefan", "chat_2015_07_02_1706_denise", "note_2015_07_02_topics", "chat_2015_07_03_1053_stefan", "chat_2015_07_03_denise_abend", "chat_2015_07_03_1056_denise", "note_2015_07_03_plan", "note_2015_07_03_1918"]}},
+    {"id": "ch03", "title": "III: Der Spaziergang", "date": "3. Juli 2015, abends", "first_scene": "ch03_forest",
+      "preset": {"flags": ["ch1_meeting_point", "ch1_jacket", "ch2_done"], "items": ["water_bottle", "leash", "long_leash", "car_key"],
+        "chat": ["chat_2015_07_02_1652_stefan", "chat_2015_07_02_1706_denise", "chat_2015_07_03_1053_stefan", "chat_2015_07_03_denise_abend", "chat_2015_07_03_1056_denise", "note_2015_07_03_1918", "chat_2015_07_03_1952_stefan"]}},
+    {"id": "ch04", "title": "IV: „War wirklich schön“", "date": "3.–7. Juli 2015", "first_scene": "ch04_home",
+      "preset": {"flags": ["ch3_done"], "items": ["car_key"],
+        "chat": ["chat_2015_07_02_1652_stefan", "chat_2015_07_02_1706_denise", "chat_2015_07_03_1053_stefan", "chat_2015_07_03_denise_abend", "chat_2015_07_03_1056_denise", "chat_2015_07_03_1952_stefan"]}},
+    {"id": "ch05", "title": "V: Eine Freundin? Oder meine Freundin?", "date": "8. Juli 2015", "first_scene": "ch05_stefan",
+      "preset": {"flags": ["ch3_done", "ch4_album_done"],
+        "chat": ["chat_2015_07_02_1652_stefan", "chat_2015_07_02_1706_denise", "chat_2015_07_03_1053_stefan", "chat_2015_07_03_denise_abend", "chat_2015_07_03_1056_denise", "chat_2015_07_03_1952_stefan", "chat_2015_07_03_2221_stefan", "chat_2015_07_03_2222_denise", "note_2015_07_04_07_days"]}},
+    {"id": "epilogue", "title": "Epilog: Zwei Herzen", "date": "8. Juli 2015", "first_scene": "epilogue",
+      "preset": {"flags": ["ch5_complete", "relationship_confirmed", "stefan_question_sent"],
+        "chat": ["chat_2015_07_02_1652_stefan", "chat_2015_07_02_1706_denise", "chat_2015_07_03_1053_stefan", "chat_2015_07_03_denise_abend", "chat_2015_07_03_1056_denise", "chat_2015_07_03_1952_stefan", "chat_2015_07_03_2221_stefan", "chat_2015_07_03_2222_denise", "chat_2015_07_08_1254_stefan", "chat_2015_07_08_1256_denise", "chat_2015_07_08_1256_stefan", "chat_2015_07_08_denise_meine_auch", "chat_2015_07_08_1257_stefan"]}}
+  ],
+  "scenes": [
+    {"id": "prologue", "chapter": "prologue", "title": "Prolog – Stefans Wohnzimmer", "path": "res://scenes/chapters/prologue.tscn", "part": "prolog"},
+    {"id": "ch01_home", "chapter": "ch01", "title": "Kapitel I – Stefans Wohnung", "path": "res://scenes/chapters/ch01_home.tscn", "part": "ch1"},
+    {"id": "ch01_drive", "chapter": "ch01", "title": "Kapitel I – Die Fahrt", "path": "res://scenes/chapters/ch01_drive.tscn", "part": "drive"},
+    {"id": "ch02_parking", "chapter": "ch02", "title": "Kapitel II – Waldparkplatz", "path": "res://scenes/chapters/ch02_parking.tscn", "part": "parking"},
+    {"id": "ch03_forest", "chapter": "ch03", "title": "Kapitel III – Der Waldweg", "path": "res://scenes/chapters/ch03_forest.tscn", "part": "walk"},
+    {"id": "ch04_home", "chapter": "ch04", "title": "Kapitel IV – Wieder zu Hause", "path": "res://scenes/chapters/ch04_home.tscn", "part": "ch4"},
+    {"id": "ch04_denise", "chapter": "ch04", "title": "Kapitel IV – Denises Renovierung", "path": "res://scenes/chapters/ch04_denise.tscn", "part": "ch4"},
+    {"id": "ch05_stefan", "chapter": "ch05", "title": "Kapitel V – Die Frage", "path": "res://scenes/chapters/ch05_stefan.tscn", "part": "ch5_ask"},
+    {"id": "ch05_denise", "chapter": "ch05", "title": "Kapitel V – Die Antwort", "path": "res://scenes/chapters/ch05_denise.tscn", "part": "ch5"},
+    {"id": "ch05_stefan_answer", "chapter": "ch05", "title": "Kapitel V – Herzklopfen", "path": "res://scenes/chapters/ch05_stefan_answer.tscn", "part": "ch5_answer"},
+    {"id": "epilogue", "chapter": "epilogue", "title": "Epilog – Zwei Herzen", "path": "res://scenes/chapters/epilogue.tscn", "part": "epilog"}
+  ]
+}

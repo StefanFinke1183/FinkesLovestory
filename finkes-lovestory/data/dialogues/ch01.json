@@ -1,0 +1,79 @@
+{
+  "chapter": "ch01",
+  "dialogues": {
+    "ch1_intro": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Zehn Uhr morgens und schon gefühlte dreißig Grad.", "emotion": "neutral", "gesture": "stretch", "next": "b"},
+        "b": {"speaker": "Smoky", "text": "*Wuff!* *stupst mit der Nase gegen Stefans Knie*", "bark": true, "next": "c"},
+        "c": {"speaker": "Stefan", "text": "Ja, ich weiß. Spaziergang. Gleich.", "emotion": "smile", "look_at": "Smoky", "next": "d"},
+        "d": {"speaker": "Stefan", "text": "Aber vorher ... schau ich nur ganz kurz, ob Denise geschrieben hat. Das Handy liegt auf dem Couchtisch.", "emotion": "shy", "thought": true}
+      }
+    },
+    "ch1_evening": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Zehn nach sieben. Um acht am Parkplatz. Kein Grund zur Panik.", "emotion": "nervous", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Was brauche ich? Wasser für uns und Smoky. Die Leine. Den Autoschlüssel.", "emotion": "thinking", "gesture": "scratch_head", "next": "c"},
+        "c": {"speaker": "Stefan", "text": "Und ich sollte nachsehen, welcher Parkplatz genau gemeint ist. Der Laptop auf dem Schreibtisch hat eine Karte.", "emotion": "thinking", "next": "d"},
+        "d": {"speaker": "Smoky", "text": "*rennt zur Garderobe, rennt zurück, rennt wieder zur Garderobe*", "bark": true, "next": "e"},
+        "e": {"speaker": "Stefan", "text": "Ja, du hast recht. Die Leine hängt an der Garderobe.", "emotion": "laugh", "gesture": "laugh"}
+      }
+    },
+    "ch1_door_missing": {
+      "start": "intro",
+      "nodes": {
+        "intro": {"speaker": "Stefan", "text": "Moment. Bevor ich losfahre ...", "emotion": "thinking", "next": "w"},
+        "w": {"conditions": ["!has:water_bottle"], "speaker": "Stefan", "text": "Ohne Wasser bei der Hitze? Smoky würde mich nie wieder respektieren. Die Flasche steht in der Küche.", "emotion": "thinking", "next": "l", "else": "l"},
+        "l": {"conditions": ["!has:leash"], "speaker": "Stefan", "text": "Smoky ohne Leine zum ersten Treffen? Keine gute Idee. Die Leine hängt an der Garderobe.", "emotion": "thinking", "next": "k", "else": "k"},
+        "k": {"conditions": ["!has:car_key"], "speaker": "Stefan", "text": "Und bis zum Wald laufe ich nicht. Der Autoschlüssel ... steckt in der Jackentasche!", "emotion": "thinking", "next": "m", "else": "m"},
+        "m": {"conditions": ["!ch1_meeting_point"], "speaker": "Stefan", "text": "Und ich sollte vorher auf der Karte klären, welcher Parkplatz am roten Backsteinhaus gemeint ist. Laptop, Schreibtisch.", "emotion": "thinking"}
+      }
+    },
+    "ch1_sunglasses_auto": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Die Abendsonne steht tief, und ich fahre genau nach Westen ... Sonnenbrille!", "emotion": "surprised", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Lag auf dem Schreibtisch. Hab sie.", "emotion": "smile", "effects": ["add_item:sunglasses", "set:ch1_sunglasses_auto"]}
+      }
+    },
+    "ch1_ready": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Wasser, Leine, Schlüssel, Sonnenbrille, Treffpunkt. Alles da.", "emotion": "determined", "next": "b"},
+        "b": {"conditions": ["has:long_leash"], "speaker": "Stefan", "text": "Und die Schleppleine. Für alle Fälle.", "emotion": "smile", "next": "c", "else": "c"},
+        "c": {"speaker": "Stefan", "text": "Smoky – wir fahren!", "emotion": "happy", "next": "d"},
+        "d": {"speaker": "Smoky", "text": "*Wuff! Wuff!*", "bark": true}
+      }
+    },
+    "ch1_map_solved": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Der kleine Parkplatz an der scharfen Kurve, direkt am roten Backsteinhaus. Den finde ich.", "emotion": "happy", "gesture": "nod"}
+      }
+    },
+    "ch1_smoky": {
+      "start": "branch",
+      "nodes": {
+        "branch": {"branch": [
+          {"if": ["!ch1_date_set"], "next": "morning"},
+          {"if": ["!has:leash"], "next": "noleash"},
+          {"if": ["has:leash"], "next": "ready"}
+        ]},
+        "morning": {"speaker": "Stefan", "text": "Gleich, Smoky. Erst muss ich was Wichtiges klären. Menschensachen.", "emotion": "smile", "next": "morning2"},
+        "morning2": {"speaker": "Smoky", "text": "*legt den Kopf schief. Menschensachen sind überbewertet.*", "effects": ["gesture:Smoky|tilt"]},
+        "noleash": {"speaker": "Smoky", "text": "*sitzt vor der Garderobe und starrt die Leine an. Subtil wie immer.*", "next": "noleash2"},
+        "noleash2": {"speaker": "Stefan", "text": "Ich hab's verstanden. Die Leine.", "emotion": "laugh", "gesture": "laugh"},
+        "ready": {"speaker": "Stefan", "text": "Heute lernst du jemanden kennen. Benimm dich, ja? Kein Anspringen, kein Schlabbern.", "emotion": "tender", "gesture": "pet", "next": "ready2"},
+        "ready2": {"speaker": "Smoky", "text": "*wedelt. Verspricht gar nichts.*", "effects": ["emotion:Smoky|happy"]}
+      }
+    },
+    "ch1_jacket": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Bei der Hitze eine Jacke? Ach, im Wald wird's abends kühler. Und da ist der Autoschlüssel drin.", "emotion": "thinking", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Dunkle Jacke, graues Shirt. Lässig, aber nicht zu bemüht. Hoffe ich.", "emotion": "shy", "effects": ["call:wear_jacket", "add_item:car_key"]}
+      }
+    }
+  }
+}

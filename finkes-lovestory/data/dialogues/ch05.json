@@ -1,0 +1,62 @@
+{
+  "chapter": "ch05",
+  "dialogues": {
+    "ch5_monologue": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Fünf Tage. Fünf Tage voller Nachrichten.", "emotion": "tender", "thought": true, "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Ich möchte, dass Denise mit zur Hundeschule kommt. Dafür muss ich der Trainerin schreiben, wen ich mitbringe.", "emotion": "thinking", "thought": true, "next": "c"},
+        "c": {"speaker": "Stefan", "text": "Und da ist sie. Die Frage. Wie stelle ich sie vor?", "emotion": "nervous", "thought": true, "next": "d"},
+        "d": {"speaker": "Stefan", "text": "Ich könnte es auch einfach ... sie fragen.", "emotion": "nervous", "thought": true, "next": "e"},
+        "e": {"speaker": "Stefan", "text": "Das Handy liegt auf dem Couchtisch. Ganz nah. Viel zu nah.", "emotion": "nervous", "thought": true}
+      }
+    },
+    "ch5_after_send": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Handy weg. Display nach unten. Nicht draufschauen.", "emotion": "nervous", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "... nur einmal.", "emotion": "nervous", "gesture": "scratch_head", "next": "c"},
+        "c": {"speaker": "Smoky", "text": "*legt den Kopf schief. So hat er sein Herrchen noch nie gesehen.*", "effects": ["gesture:Smoky|tilt"]}
+      }
+    },
+    "ch5_smoky": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Komm her, Smoky. Ich brauch moralische Unterstützung.", "emotion": "nervous", "effects": ["call:smoky_lap"], "next": "b"},
+        "b": {"speaker": "Smoky", "text": "*legt den Kopf auf Stefans Knie und seufzt tief*", "next": "c"},
+        "c": {"speaker": "Stefan", "text": "Ja. Genau so fühl ich mich auch.", "emotion": "amused"}
+      }
+    },
+    "ch5_denise_intro": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Die letzte Bahn an der Wand. Dann Mittagspause.", "emotion": "determined", "next": "b"},
+        "b": {"speaker": "Racker", "text": "*hebt den Kopf. Irgendwas vibriert auf dem Karton.*"}
+      }
+    },
+    "ch5_denise_pickup": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Stefan.", "emotion": "smile", "next": "b"},
+        "b": {"speaker": "Denise", "text": "Hände voller Farbe. Egal.", "emotion": "laugh", "thought": true}
+      }
+    },
+    "ch5_denise_after": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Denise", "text": "Gesendet.", "emotion": "love", "next": "b"},
+        "b": {"speaker": "Racker", "text": "*wedelt so heftig, dass die Decke verrutscht*", "effects": ["emotion:Racker|happy"], "next": "c"},
+        "c": {"speaker": "Denise", "text": "Ja, Racker. Ich weiß. Ich grinse wie ein Honigkuchenpferd.", "emotion": "laugh", "gesture": "laugh", "look_at": "Racker"}
+      }
+    },
+    "ch5_relief": {
+      "start": "a",
+      "nodes": {
+        "a": {"speaker": "Stefan", "text": "Meine Freundin.", "emotion": "love", "next": "b"},
+        "b": {"speaker": "Stefan", "text": "Smoky. Hast du das gelesen? Sie ist meine Freundin.", "emotion": "laugh", "gesture": "laugh", "look_at": "Smoky", "next": "c"},
+        "c": {"speaker": "Smoky", "text": "*Wuff!*", "bark": true, "next": "d"},
+        "d": {"speaker": "Stefan", "text": "Das war die beste letzte Frage aller Zeiten.", "emotion": "relieved", "effects": ["journal:ch5_antwort"]}
+      }
+    }
+  }
+}

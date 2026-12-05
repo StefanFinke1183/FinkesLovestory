@@ -1,0 +1,12 @@
+# Private Inhalte – niemals ins (öffentliche) Repository
+Konzept/Bildreferenzen/
+private/
+*WhatsApp*
+*whatsapp*
+*_chat_export*
+*Chat mit*.txt
+
+# Godot / Blender
+.godot/
+*.blend1
+*.tmp

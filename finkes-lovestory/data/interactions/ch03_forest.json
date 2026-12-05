@@ -1,0 +1,67 @@
+{
+  "scene": "ch03_forest",
+  "hotspots": {
+    "denise": {
+      "label": "Denise",
+      "look": "Denise. Sie lacht viel. Und sie hört zu, wenn ich rede.",
+      "use": [{"do": ["dialogue:ch3_topics"]}],
+      "items": {
+        "water_bottle": [{"do": [{"speaker": "Stefan", "text": "Wasser?", "emotion": "smile", "gesture": "give"}, {"speaker": "Denise", "text": "Gerne. Danke, das tut gut.", "emotion": "happy"}]}]
+      }
+    },
+    "smoky": {
+      "label": "Smoky",
+      "look": "Smoky schnüffelt an jedem zweiten Baum. Am ersten auch.",
+      "use": [{"do": [{"speaker": "@player", "text": "Braver Hund.", "emotion": "smile", "gesture": "pet"}, {"speaker": "Smoky", "text": "*wedelt und trabt weiter*"}]}],
+      "items": {"water_bottle": [{"do": [{"speaker": "@player", "text": "Pause, Smoky. Trinken.", "emotion": "smile", "gesture": "give"}, {"speaker": "Smoky", "text": "*trinkt, als hätte er seit Tagen nichts bekommen*"}]}]}
+    },
+    "meetdog": {
+      "label": "{dog}",
+      "look": "{dog} läuft ruhig neben Denise. Ab und zu schaut er nach Smoky.",
+      "use": [{"do": [{"speaker": "@player", "text": "Ich lasse {dog} an meiner Hand schnuppern. Er stupst mich an. Ich glaube, das heißt ja.", "emotion": "happy"}]}]
+    },
+    "sign": {
+      "label": "Alte Holztafel",
+      "look": "„Rundwege“. Links der Rundweg am Hang, rechts der kurze Weg zur Lichtung.",
+      "use": [
+        {"if": ["!ch3_path_chosen"], "do": ["dialogue:ch3_fork"]},
+        {"if": ["ch3_path_long"], "do": [{"speaker": "@player", "text": "Wir haben uns für den Rundweg am Hang entschieden.", "emotion": "smile"}]},
+        {"do": [{"speaker": "@player", "text": "Wir nehmen den kurzen Weg zur Lichtung.", "emotion": "smile"}]}
+      ]
+    },
+    "bench": {
+      "label": "Bank am Hang",
+      "visible_if": ["ch3_path_long"],
+      "look": "Eine verwitterte Holzbank mit Blick in den Wald.",
+      "use": [
+        {"if": ["!ch3_bonus_green"], "do": ["dialogue:ch3_bench"]},
+        {"do": [{"speaker": "@player", "text": "Lieber grün als Großstadt. Wir haben uns gefunden.", "emotion": "tender", "thought": true}]}
+      ]
+    },
+    "gate_clearing": {
+      "label": "Weg zur Lichtung",
+      "visible_if": ["!ch3_talked"],
+      "look": "Weiter vorne wird es hell. Eine Lichtung.",
+      "use": [
+        {"if": ["count:talk_topics>=2"], "do": ["set:ch3_talked", "call:open_clearing", "call:tangle_start", "dialogue:ch3_tangle_intro"]},
+        {"do": ["dialogue:ch3_clearing_closed"]}
+      ]
+    },
+    "stump": {
+      "label": "Baumstumpf",
+      "look": "Ein alter Baumstumpf. Perfekt, um sich mit einer Leine darin zu verfangen.",
+      "use": [
+        {"if": ["ch3_tangle_started", "!ch3_tangle_solved"], "do": ["dialogue:ch3_tangle"]},
+        {"if": ["ch3_tangle_solved"], "do": [{"speaker": "@player", "text": "Diesen Stumpf merke ich mir.", "emotion": "amused"}]},
+        {"do": [{"speaker": "@player", "text": "Ein Baumstumpf. Moos, Ameisen, sonst nichts.", "emotion": "neutral"}]}
+      ]
+    },
+    "flowers": {"label": "Wiesenblumen", "look": "Wiesenblumen auf der Lichtung. Gelb, weiß, ein bisschen lila.", "use": "Ich lasse sie stehen. Die gehören hierher."},
+    "viewpoint": {
+      "label": "Aussichtspunkt",
+      "visible_if": ["ch3_tangle_solved"],
+      "look": "Ein Holzgeländer, dahinter das weite Tal im Abendlicht.",
+      "use": [{"do": ["call:viewpoint"]}]
+    }
+  }
+}

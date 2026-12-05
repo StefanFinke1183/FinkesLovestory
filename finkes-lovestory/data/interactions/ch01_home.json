@@ -1,0 +1,108 @@
+{
+  "scene": "ch01_home",
+  "hotspots": {
+    "phone": {
+      "label": "Smartphone",
+      "look": "Mein Handy. Hat es gerade vibriert? Nein. Doch? Nein.",
+      "use": [
+        {"if": ["!ch1_date_set"], "do": ["cam:phone_close", "phone:ch1_morning", "cam_release"]},
+        {"if": ["ch1_date_set", "!ch1_note_1918", "count:ch1_items>=2"], "do": ["sfx:phone_vibrate", "phone:ch1_1918"]},
+        {"do": ["phone:archive"]}
+      ]
+    },
+    "bottle": {
+      "label": "Trinkflasche",
+      "visible_if": ["!has:water_bottle"],
+      "hide_props": true,
+      "look": "Eine Trinkflasche. Frisch aufgefüllt, eiskalt.",
+      "use": [
+        {"if": ["!ch1_date_set"], "do": [{"speaker": "@player", "text": "Die brauche ich später. Erst mal das Handy.", "emotion": "smile"}]},
+        {"do": [{"speaker": "@player", "text": "Wasser. Bei dieser Hitze unverzichtbar. Für Smoky, für mich – und für Denises Hund, falls nötig.", "emotion": "happy"}, "add_item:water_bottle", "inc:ch1_items"]}
+      ]
+    },
+    "kitchen_drawer": {
+      "label": "Leckerli-Dose",
+      "visible_if": ["!has:treats"],
+      "hide_props": true,
+      "look": "Smokys Leckerli-Dose. Er weiß ganz genau, wo sie steht.",
+      "use": [
+        {"if": ["!ch1_date_set"], "do": [{"speaker": "@player", "text": "Noch nicht. Sonst denkt Smoky, es geht schon los.", "emotion": "amused"}]},
+        {"do": [{"speaker": "@player", "text": "Leckerlis! Diplomatie für Vierbeiner. Mindestens einer von uns sollte welche dabeihaben.", "emotion": "laugh"}, "add_item:treats", "inc:ch1_items", "emotion:Smoky|happy"]}
+      ]
+    },
+    "hook_leash": {
+      "label": "Leine",
+      "visible_if": ["!has:leash"],
+      "hide_props": true,
+      "look": "Smokys rote Leine. Sobald ich sie anfasse, ist hier Party.",
+      "use": [
+        {"if": ["!ch1_date_set"], "do": [{"speaker": "@player", "text": "Wenn ich die jetzt nehme, ist Smoky nicht mehr zu bremsen. Erst das Handy.", "emotion": "smile"}]},
+        {"do": [{"speaker": "@player", "text": "Die Leine. Smoky, ganz ruhig ...", "emotion": "smile"}, {"speaker": "Smoky", "text": "*dreht sich dreimal im Kreis*", "bark": true}, "add_item:leash", "inc:ch1_items", "emotion:Smoky|happy"]}
+      ]
+    },
+    "hook_longleash": {
+      "label": "Schleppleine",
+      "visible_if": ["!has:long_leash"],
+      "hide_props": true,
+      "look": "Die Schleppleine. Zehn Meter Freiheit. Und zehn Meter Verhedder-Potenzial.",
+      "use": [
+        {"if": ["!ch1_date_set"], "do": [{"speaker": "@player", "text": "Später.", "emotion": "smile"}]},
+        {"do": [{"speaker": "@player", "text": "Die nehme ich mit. Optional, aber im Wald praktisch. Was soll schon passieren?", "emotion": "amused"}, "add_item:long_leash", "inc:ch1_items"]}
+      ]
+    },
+    "jacket": {
+      "label": "Jacke",
+      "visible_if": ["!ch1_jacket"],
+      "hide_props": true,
+      "look": "Meine dunkle Jacke. In der Tasche klimpert etwas.",
+      "use": [
+        {"if": ["!ch1_date_set"], "do": [{"speaker": "@player", "text": "Jetzt eine Jacke? Ich schmelze schon im T-Shirt.", "emotion": "amused"}]},
+        {"do": ["dialogue:ch1_jacket", "inc:ch1_items"]}
+      ]
+    },
+    "desk_sunglasses": {
+      "label": "Sonnenbrille",
+      "visible_if": ["!has:sunglasses"],
+      "hide_props": true,
+      "look": "Meine Sonnenbrille. Für die Fahrt in die Abendsonne.",
+      "use": [
+        {"if": ["!ch1_date_set"], "do": [{"speaker": "@player", "text": "Die brauche ich heute Abend. Vielleicht.", "emotion": "smile"}]},
+        {"do": [{"speaker": "@player", "text": "Sonnenbrille. Gegen die Sonne. Nicht, um cool auszusehen. Hauptsächlich.", "emotion": "amused"}, "add_item:sunglasses", "inc:ch1_items"]}
+      ]
+    },
+    "laptop": {
+      "label": "Laptop (Karte)",
+      "look": "Mein Laptop. Offen, mit einer Kartenansicht vom Wald zwischen Wetter und Herdecke.",
+      "use": [
+        {"if": ["!ch1_date_set"], "do": [{"speaker": "@player", "text": "Erst wissen, OB wir uns treffen. Dann WO.", "emotion": "smile"}]},
+        {"if": ["!ch1_note_1918"], "do": ["sfx:phone_vibrate", {"speaker": "@player", "text": "Oh – das Handy vibriert. Denise!", "emotion": "surprised"}, "phone:ch1_1918", "map:meeting", {"if": ["ch1_meeting_point"], "effects": ["dialogue:ch1_map_solved"]}]},
+        {"if": ["!ch1_meeting_point"], "do": ["map:meeting", {"if": ["ch1_meeting_point"], "effects": ["dialogue:ch1_map_solved"]}]},
+        {"do": [{"speaker": "@player", "text": "Kleiner Parkplatz, scharfe Kurve, rotes Backsteinhaus. Ich hab's im Kopf.", "emotion": "smile"}]}
+      ]
+    },
+    "desk": {"label": "Schreibtisch", "look": "Hier liegt alles, was ich sonst immer suche.", "use": "Aufräumen könnte ich auch mal. Aber nicht heute."},
+    "door": {
+      "label": "Wohnungstür",
+      "look": "Die Tür nach draußen. Der Weg zum Auto. Der Weg zum Wald.",
+      "use": [
+        {"if": ["!ch1_date_set"], "do": [{"speaker": "@player", "text": "Wohin denn? Erst mal schauen, ob Denise geantwortet hat.", "emotion": "smile"}]},
+        {"if": ["has:water_bottle", "has:leash", "has:car_key", "ch1_meeting_point", "!has:sunglasses"], "do": ["dialogue:ch1_sunglasses_auto", "dialogue:ch1_ready", "set:ch1_done", "call:ch1_leave"]},
+        {"if": ["has:water_bottle", "has:leash", "has:car_key", "ch1_meeting_point"], "do": ["dialogue:ch1_ready", "set:ch1_done", "call:ch1_leave"]},
+        {"do": ["dialogue:ch1_door_missing"]}
+      ]
+    },
+    "window": {"label": "Fenster", "look": "Die Luft flimmert. Im Wald wird es abends hoffentlich angenehmer.", "use": "Das Fenster ist schon auf. Hilft nur nicht."},
+    "fridge": {"label": "Kühlschrank", "look": "Ich könnte mich einfach reinsetzen.", "use": "Kurz die Tür auf, kalte Luft ins Gesicht. Besser."},
+    "kitchen": {"label": "Küchenzeile", "look": "Die Küche. Die Trinkflasche steht neben der Spüle.", "use": "Kochen? Bei der Hitze?"},
+    "tv": {"label": "Fernseher", "look": "Aus. Und das bleibt so.", "use": "Keine Zeit für Fernsehen."},
+    "shelf": {"label": "Bücherregal", "look": "Das Hundebuch steht wieder an seinem Platz. Kapitel 4 kann ich auswendig.", "use": "Lesen kann ich später."},
+    "sofa": {"label": "Sofa", "look": "Kein Sitzen jetzt. Sonst stehe ich nie wieder auf.", "use": "Nein. Fokus."},
+    "smoky": {"label": "Smoky", "look": "Smoky weiß, dass heute etwas Besonderes passiert. Er weiß es immer.", "use": [{"do": ["dialogue:ch1_smoky"]}],
+      "items": {
+        "leash": [{"do": [{"speaker": "@player", "text": "Die Leine mache ich am Auto dran. Sonst zieht er mich die Treppe runter.", "emotion": "amused"}]}],
+        "treats": [{"do": [{"speaker": "@player", "text": "Die sind für später. Für die Diplomatie.", "emotion": "smile"}, {"speaker": "Smoky", "text": "*empörtes Schnaufen*"}]}],
+        "water_bottle": [{"do": [{"speaker": "@player", "text": "Er hat seinen Napf. Die Flasche ist für unterwegs.", "emotion": "smile"}]}]
+      }
+    }
+  }
+}

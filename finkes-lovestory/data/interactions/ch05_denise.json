@@ -1,0 +1,20 @@
+{
+  "scene": "ch05_denise",
+  "hotspots": {
+    "phone": {
+      "label": "Vibrierendes Handy",
+      "look": "Mein Handy vibriert auf dem Karton. Schon wieder. Wer schreibt denn um diese Zeit?",
+      "use": [
+        {"if": ["!relationship_confirmed"], "do": ["call:ch5_denise_phone"]},
+        {"do": ["phone:archive"]}
+      ]
+    },
+    "racker": {"label": "Racker", "look": "Racker hat beide Ohren aufgestellt. Er hört das Vibrieren auch.", "use": [{"do": [{"speaker": "@player", "text": "Ja, ich hab's gehört, Racker. Ich geh ja schon.", "emotion": "smile"}, {"speaker": "Racker", "text": "*Wuff!*", "bark": true}]}]},
+    "wall": {"label": "Wand", "look": "Fast fertig. Die letzte Bahn.", "use": [{"do": [{"speaker": "@player", "text": "Die Wand kann warten. Das Handy nicht.", "emotion": "smile"}]}]},
+    "roller": {"label": "Farbrolle", "look": "Später.", "use": "Erst das Handy."},
+    "radio": {"label": "Radio", "look": "Mittagsnachrichten. Interessiert mich gerade null.", "use": "Leiser. Ich will hören, ob das Handy noch mal vibriert."},
+    "window": {"label": "Fenster", "look": "Mittagssonne. Ein heller Mittwoch.", "use": "Frische Luft."},
+    "ladder": {"label": "Leiter", "look": "Die Leiter wartet geduldig.", "use": "Nicht jetzt."},
+    "buckets": {"label": "Farbeimer", "look": "Fast leer.", "use": "Nicht jetzt."}
+  }
+}

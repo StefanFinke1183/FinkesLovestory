@@ -1,0 +1,22 @@
+{
+  "scene": "ch05_stefan",
+  "hotspots": {
+    "phone": {
+      "label": "Smartphone",
+      "walk": false,
+      "look": "Das Handy. Es liegt da und wartet. Auf mich. Auf die Frage.",
+      "use": [
+        {"if": ["!stefan_question_sent"], "do": ["call:ch5_send_question"]},
+        {"do": [{"speaker": "@player", "text": "Noch keine Antwort. Natürlich nicht, es sind ja erst zwölf Sekunden vergangen.", "emotion": "nervous"}]}
+      ]
+    },
+    "smoky": {"label": "Smoky", "walk": false, "look": "Smoky döst. Er hat keine Ahnung, was hier gerade auf dem Spiel steht.", "use": [
+      {"if": ["!ch5_smoky_lap"], "do": ["dialogue:ch5_smoky"]},
+      {"do": [{"speaker": "@player", "text": "Danke, Kumpel. Du bist der Beste.", "emotion": "tender", "gesture": "pet"}]}
+    ]},
+    "tv": {"label": "Fernseher", "walk": false, "look": "Mein Spiegelbild im schwarzen Bildschirm sieht nervös aus.", "use": "Ablenkung funktioniert heute nicht."},
+    "window": {"label": "Fenster", "look": "Mittagssonne. Ein ganz normaler Mittwoch. Theoretisch.", "use": "Frische Luft. Hilft ein bisschen."},
+    "sofa": {"label": "Sofa", "walk": false, "look": "Ich sitze hier seit einer Viertelstunde und tue so, als würde ich nicht nachdenken.", "use": "Sitzen bleiben. Durchatmen."},
+    "picture": {"label": "Bild", "look": "Wald, Wiese, Himmel.", "use": "Wald. Natürlich."}
+  }
+}

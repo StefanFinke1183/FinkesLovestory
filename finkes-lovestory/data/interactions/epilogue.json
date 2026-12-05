@@ -1,0 +1,17 @@
+{
+  "scene": "epilogue",
+  "hotspots": {
+    "denise": {"label": "Denise", "look": "Denise. Im letzten Sonnenlicht.", "use": [{"do": ["dialogue:epi_denise"]}]},
+    "smoky": {"label": "Smoky", "look": "Smoky döst. Ein langer Tag für einen Hund.", "use": [{"do": [{"speaker": "@player", "text": "Gut gemacht, Kumpel.", "emotion": "tender", "gesture": "pet"}]}]},
+    "meetdog": {"label": "Racker", "look": "Racker liegt neben Smoky. Als hätten die beiden das so abgesprochen.", "use": [{"do": [{"speaker": "Racker", "text": "*klopft einmal mit dem Schwanz auf den Boden*"}]}]},
+    "sunset": {"label": "Sonnenuntergang", "look": "Die Sonne sinkt hinter die Hügel. Das Tal glüht.", "use": "Einfach nur schauen.", "walk": false},
+    "vbench": {
+      "label": "Bank am Aussichtspunkt",
+      "look": "Eine Bank. Platz für zwei.",
+      "use": [
+        {"if": ["!epi_chat_read"], "do": ["call:epi_bench", "phone:epilogue", "call:epi_end"]},
+        {"do": ["call:epi_end"]}
+      ]
+    }
+  }
+}
